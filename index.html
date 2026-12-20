@@ -246,6 +246,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .line>span{transform:none}.hero-foot,.photo,.quick{opacity:1}}
 </style>
+<!-- FX TEST: remove this line and the fx.js line near <script src="assets/fx.js" defer></script>
+</body> to drop the test animations -->
+<link rel="stylesheet" href="assets/fx.css">
 </head>
 <body>
 
@@ -495,5 +498,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const ck=document.getElementById('clock'),fm=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuala_Lumpur'});
 const hc=document.getElementById('hero-clock');const tick=()=>{const t=fm.format(new Date());ck.textContent='Cyberjaya · '+t;if(hc)hc.textContent=t};tick();setInterval(tick,15000);
 </script>
+<script src="assets/fx.js" defer></script>
 </body>
 </html>

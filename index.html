@@ -178,6 +178,8 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .feat:hover{border-color:var(--lime)}
 .feat .q{font:400 clamp(80px,9vw,140px)/.8 var(--display);color:var(--lime)}
 .feat small,.bridge small{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.feat .ftag{display:inline-block;margin-bottom:12px;padding:5px 10px;border-radius:4px;background:var(--lime);color:var(--ink);font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.feat small{display:block}
 .feat h3{font-size:clamp(21px,2vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:12px 0}
 .feat p{margin:0;color:var(--dim)}
 @media (max-width:600px){.feat{grid-template-columns:1fr}}
@@ -385,7 +387,8 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <a class="feat rv" href="https://www.nature.com/articles/s41598-025-33038-y" target="_blank" rel="noopener">
       <div class="q">Q1</div>
       <div>
-        <small>Scientific Reports · Nature Portfolio · 2026 · First author</small>
+        <span class="ftag">1st author</span>
+        <small>Scientific Reports · Nature Portfolio · 2026</small>
         <h3>Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach</h3>
         <p>A compact CNN built for real-time sign recognition on resource-limited devices. Impact factor 3.88.</p>
       </div>

@@ -113,7 +113,7 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:1100px){.apps{grid-template-columns:1fr}}
 @media (max-width:560px){.app{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:'top' 'desc' 'stack' 'foot'}.stack{height:280px}}
-#apps{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:72px}
+#apps{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:64px}
 #apps .sec-head{margin-bottom:28px}
 #apps h2{font-size:clamp(40px,4.6vw,68px)}
 .app{--accent:#5b5bf0;position:relative;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:'top stack' 'desc stack' 'foot stack';column-gap:12px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden;isolation:isolate;transition:border-color .4s}
@@ -136,6 +136,10 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .app .foot{grid-area:foot;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font:500 11px/1 var(--mono);text-transform:uppercase;padding:6px 9px;border-radius:99px;border:1px solid var(--line);color:#c9c9c1}
+.tags span.m{border-color:rgba(212,255,58,.45);color:var(--lime)}
+.app .dl{position:absolute;top:18px;right:18px;z-index:5;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 20px -6px rgba(0,0,0,.6);padding:5px 9px;border-radius:99px;background:var(--lime);color:var(--ink);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.app .dl::before{content:"↓"}
+.app .dl::after{content:"downloads"}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s,transform .25s}
 .btn.main{background:var(--lime);color:var(--ink);border-color:var(--lime)}
@@ -314,16 +318,16 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <article class="app rv" style="--accent:#4f46e5">
       <div class="top">
         <img class="icon" src="assets/apps/gg-icon.jpg" alt="" width="52" height="52">
-        <div><h3>Grammar Gladiator</h3><span class="cat">Education · IELTS prep</span></div>
+        <div><h3>Grammar Gladiator</h3><span class="cat">Education · IELTS prep</span><span class="dl" data-pkg="com.grammar.gladiator">100+</span></div>
       </div>
-      <p class="desc">IELTS prep as a sport: real-time 1v1 grammar battles, voice-scored speaking and practice for all four skills.</p>
+      <p class="desc">IELTS prep as a sport: live 1v1 grammar battles and voice-scored speaking.</p>
       <div class="stack">
         <img src="assets/apps/gg-2.png" alt="Grammar Gladiator reading practice screen" loading="lazy">
         <img src="assets/apps/gg-1.png" alt="Grammar Gladiator skills screen" loading="lazy">
         <img src="assets/apps/gg-3.png" alt="Grammar Gladiator writing task screen" loading="lazy">
       </div>
       <div class="foot">
-        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Voice AI</span><span>Billing</span></div>
+        <div class="tags"><span>Firebase</span><span>Voice AI</span><span class="m">AdMob</span><span class="m">Play Billing</span></div>
         <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.grammar.gladiator" target="_blank" rel="noopener">Play ↗</a></div>
       </div>
     </article>
@@ -331,16 +335,16 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <article class="app rv" style="--accent:#2563eb">
       <div class="top">
         <img class="icon" src="assets/apps/wt-icon.jpg" alt="" width="52" height="52">
-        <div><h3>Warranty Tracker</h3><span class="cat">Productivity · Open source</span></div>
+        <div><h3>Warranty Tracker</h3><span class="cat">Productivity · Open source</span><span class="dl" data-pkg="com.tusher.warranty_receipt_tracker">50+</span></div>
       </div>
-      <p class="desc">Snap a receipt and every warranty counts down live, so nothing expires unnoticed. Clean Architecture on Firestore.</p>
+      <p class="desc">Snap a receipt; every warranty counts down live so nothing expires unnoticed.</p>
       <div class="stack">
         <img src="assets/apps/wt-2.png" alt="Warranty Tracker add receipt screen" loading="lazy">
         <img src="assets/apps/wt-1.png" alt="Warranty Tracker vault screen" loading="lazy">
         <img src="assets/apps/wt-3.png" alt="Warranty Tracker countdown screen" loading="lazy">
       </div>
       <div class="foot">
-        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Riverpod</span></div>
+        <div class="tags"><span>Firebase</span><span>Riverpod</span><span class="m">AdMob</span></div>
         <div class="btns"><a class="btn" href="https://github.com/tusher100/Warranty_Receipt_Tracker" target="_blank" rel="noopener">Code ↗</a><a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker" target="_blank" rel="noopener">Play ↗</a></div>
       </div>
     </article>
@@ -348,16 +352,16 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <article class="app rv" style="--accent:#16a34a">
       <div class="top">
         <img class="icon" src="assets/apps/pv-icon.png" alt="" width="52" height="52">
-        <div><h3>ProVocab</h3><span class="cat">Language learning</span></div>
+        <div><h3>ProVocab</h3><span class="cat">Language learning</span><span class="dl" data-pkg="com.tusher.vocab_app">1K+</span></div>
       </div>
-      <p class="desc">English vocabulary in your own language, with streaks, audio flashcards and daily quizzes. Works fully offline.</p>
+      <p class="desc">English vocabulary in your own language, with streaks and audio flashcards. Fully offline.</p>
       <div class="stack">
         <img src="assets/apps/pv-1.png" alt="ProVocab language picker screen" loading="lazy">
         <img src="assets/apps/pv-2.png" alt="ProVocab daily quiz screen" loading="lazy">
         <img src="assets/apps/pv-3.png" alt="ProVocab flashcard screen" loading="lazy">
       </div>
       <div class="foot">
-        <div class="tags"><span>Flutter</span><span>Hive</span><span>Firebase</span></div>
+        <div class="tags"><span>Hive</span><span>Firebase</span><span class="m">AdMob</span><span class="m">Play Billing</span></div>
         <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.vocab_app" target="_blank" rel="noopener">Play ↗</a></div>
       </div>
     </article>
@@ -460,6 +464,10 @@ document.getElementById('pubs-c').innerHTML=by("c");
 
 // top bar gets a background once the page scrolls
 const nav=document.querySelector('.nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+// download counts, refreshed weekly from Google Play by a GitHub Action (data/apps.json)
+fetch('data/apps.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+  document.querySelectorAll('.dl[data-pkg]').forEach(el=>{const a=d.apps&&d.apps[el.dataset.pkg];if(a&&a.downloads)el.textContent=a.downloads})}).catch(()=>{});
 
 // seamless marquee
 const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;

@@ -195,7 +195,7 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .pubs a:hover{color:var(--lime)}
 .pubs .v{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--dim);text-transform:uppercase}
 .pubs .tag{color:var(--ink);background:var(--lime);padding:1px 6px;border-radius:3px}
-.pubs .pos{color:var(--fg);border:1px solid var(--line);padding:0 6px;border-radius:3px}
+.pubs .pos{color:var(--lime);border:1px solid var(--lime);padding:0 6px;border-radius:3px}
 .pubs .q{color:var(--lime)}
 @media (max-width:860px){.pubs{columns:1}}
 
@@ -450,7 +450,7 @@ const PUBS=[
 ];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const ord=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th")+" author";
-const row=p=>`<li><a href="${p.u}" target="_blank" rel="noopener">${esc(p.t)} ↗</a><div class="v">${p.a===1?`<span class="tag">${ord(p.a)}</span>`:`<span class="pos">${ord(p.a)}</span>`}<span>${p.y}</span><span>${esc(p.v)}</span>${p.q?`<span class="q">${p.q}</span>`:""}</div></li>`;
+const row=p=>`<li><a href="${p.u}" target="_blank" rel="noopener">${esc(p.t)} ↗</a><div class="v">${p.a===1?`<span class="tag">${ord(p.a)}</span>`:p.a===2?`<span class="pos">${ord(p.a)}</span>`:""}<span>${p.y}</span><span>${esc(p.v)}</span>${p.q?`<span class="q">${p.q}</span>`:""}</div></li>`;
 const by=k=>PUBS.filter(p=>p.k===k).sort((x,y)=>x.a-y.a||y.y-x.y).map(row).join("");
 document.getElementById('pubs-j').innerHTML=by("j");
 document.getElementById('pubs-c').innerHTML=by("c");

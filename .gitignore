@@ -1,0 +1,4 @@
+# CV PDFs contain phone numbers and referee contacts — keep them local
+*.pdf
+.DS_Store
+Thumbs.db

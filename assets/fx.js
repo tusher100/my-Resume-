@@ -1,5 +1,5 @@
 // Page animations: heading word reveal, scroll progress bar, 3D tilt + spotlight,
-// magnetic buttons, floating photo card, marquee that reacts to scroll.
+// magnetic buttons, floating phone, marquee that reacts to scroll.
 // All are skipped for visitors who ask their device to reduce motion.
 (function () {
   'use strict';

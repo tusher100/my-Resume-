@@ -6,7 +6,7 @@ html.fx-progress .fx-bar{display:block}
 
 /* floating portrait card (uses `translate` so it never fights the hover transform) */
 @keyframes fx-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-html.fx-float .photo{animation:fade .8s .5s forwards,fx-float 5s ease-in-out 1.3s infinite}
+html.fx-float .hero .phone{animation:fade 1s .7s both,fx-float 6s ease-in-out 1.7s infinite}
 
 /* spotlight that follows the mouse on cards */
 html.fx-tilt .app,html.fx-tilt .quick a,html.fx-tilt .feat,html.fx-tilt .bridge,html.fx-tilt .skills>div{position:relative;isolation:isolate;will-change:transform}

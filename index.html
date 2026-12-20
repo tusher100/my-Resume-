@@ -29,14 +29,16 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 ::selection{background:var(--lime);color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+.mono{font-family:var(--mono)}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);z-index:50;mix-blend-mode:difference;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul span{opacity:.5;margin-right:6px}
 .nav a{position:relative}
 .nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:currentColor;transition:width .3s}
 .nav a:hover::after{width:100%}
-@media (max-width:700px){.nav ul{display:none}}
+@media (max-width:760px){.nav ul{display:none}}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 40px;position:relative}
@@ -51,8 +53,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:36px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
 .hero-foot p{margin:0;max-width:560px;color:var(--dim);font-size:18px}
 .hero-foot p b{color:var(--fg);font-weight:500}
-.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.roles span{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--fg)}
 .badge{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:10px 16px;transition:border-color .2s,color .2s}
 a.badge:hover{border-color:var(--lime);color:var(--lime)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:ping 2s infinite}
@@ -70,116 +70,113 @@ a.badge:hover{border-color:var(--lime);color:var(--lime)}
 
 /* sections */
 section{padding:110px var(--pad)}
-.eyebrow{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);display:flex;gap:14px;align-items:center;margin-bottom:28px}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:48px}
+.eyebrow{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.eyebrow b{color:var(--lime);font-weight:500}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--lime)}
-h2{font:400 clamp(48px,8vw,120px)/.9 var(--display);text-transform:uppercase;margin:0 0 56px}
+h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;margin:0}
+.sec-head p{margin:0;max-width:380px;color:var(--dim);text-align:right}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr}.sec-head p{text-align:left}}
 
-/* about */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,6vw,100px);align-items:start}
-.about .big{font-size:clamp(24px,2.6vw,38px);line-height:1.22;font-weight:500;letter-spacing:-.015em;margin:0}
-.about .big em{font-style:normal;color:var(--lime)}
-.about .small{color:var(--dim);margin:28px 0 0;max-width:560px}
-.about .small b{color:var(--fg);font-weight:500}
-.counts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.counts div{padding:26px 0;border-bottom:1px solid var(--line)}
-.counts div:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
-.counts div:nth-child(even){padding-left:24px}
-.counts b{display:block;font:400 clamp(56px,7vw,96px)/1 var(--display);color:var(--fg)}
+/* what I do */
+.intro{font-size:clamp(26px,3.2vw,46px);line-height:1.15;font-weight:500;letter-spacing:-.02em;max-width:1100px;margin:0 0 56px}
+.intro em{font-style:normal;color:var(--lime)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pillar{position:relative;display:flex;flex-direction:column;padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);transition:border-color .3s,transform .3s}
+.pillar:hover{border-color:var(--lime);transform:translateY(-4px)}
+.pillar .num{font:400 64px/.8 var(--display);color:var(--line);transition:color .3s}
+.pillar:hover .num{color:var(--lime)}
+.pillar h3{font:400 clamp(30px,2.6vw,40px)/1 var(--display);text-transform:uppercase;margin:22px 0 12px}
+.pillar p{margin:0;color:#c9c9c1}
+.pillar .proof{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font:500 12.5px/1.5 var(--mono);text-transform:uppercase;color:var(--lime)}
+.pillar .go{margin-top:auto;padding-top:22px;font:500 12.5px/1 var(--mono);text-transform:uppercase;color:var(--dim);transition:color .3s}
+.pillar:hover .go{color:var(--fg)}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.counts div{padding:26px 28px}
+.counts div+div{border-left:1px solid var(--line)}
+.counts b{display:block;font:400 clamp(48px,5vw,72px)/1 var(--display)}
 .counts span{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
-@media (max-width:860px){.about{grid-template-columns:1fr}}
+@media (max-width:760px){.counts{grid-template-columns:1fr 1fr}.counts div:nth-child(3){border-left:0}.counts div:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* app showcase */
-.showcase{display:grid;gap:28px}
-.app{--accent:#5b5bf0;position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px);border:1px solid var(--line);border-radius:22px;background:var(--bg2);overflow:hidden;isolation:isolate;transition:border-color .4s}
-.app::before{content:"";position:absolute;width:640px;height:640px;right:-120px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:.22;z-index:-1;transition:opacity .5s}
+/* apps grid */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.apps{grid-template-columns:1fr}}
+.app{--accent:#5b5bf0;position:relative;display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden;isolation:isolate;transition:border-color .4s}
+.app::before{content:"";position:absolute;width:520px;height:520px;left:50%;top:62%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 62%);opacity:.2;z-index:-1;transition:opacity .5s}
 .app:hover{border-color:#3a3a36}
-.app:hover::before{opacity:.38}
-.app.flip{grid-template-columns:1.05fr 1fr}
-.app.flip .info{order:2}
-.app.flip::before{right:auto;left:-120px}
-.app .top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.app .icon{width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);background:#fff}
-.app .idx{font:500 12px/1.5 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-.app .idx b{display:block;color:var(--lime);font-weight:500}
-.app h3{font:400 clamp(44px,5.6vw,84px)/.92 var(--display);text-transform:uppercase;margin:0 0 16px}
-.app .desc{margin:0;color:#c9c9c1;font-size:18px;max-width:520px}
-.app ul.pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;max-width:520px}
-.app ul.pts li{position:relative;padding-left:22px;color:var(--dim);font-size:15.5px}
-.app ul.pts li::before{content:"→";position:absolute;left:0;color:var(--lime)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-.tags span{font:500 11.5px/1 var(--mono);text-transform:uppercase;padding:7px 10px;border-radius:99px;border:1px solid var(--line);color:#c9c9c1}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font:500 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.app:hover::before{opacity:.34}
+.app .top{display:flex;align-items:center;gap:14px}
+.app .icon{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;flex:none}
+.app h3{font:400 clamp(28px,2.6vw,38px)/1 var(--display);text-transform:uppercase;margin:0}
+.app .cat{display:block;margin-top:4px;font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.app .desc{margin:18px 0 0;color:#c9c9c1;max-width:520px}
+.stack{position:relative;height:300px;margin:22px 0 6px}
+.stack img{position:absolute;left:50%;top:50%;width:128px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px -18px rgba(0,0,0,.9),0 0 0 5px #050505;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-62%) rotate(-10deg) scale(.9);z-index:1}
+.stack img:nth-child(2){transform:translate(-50%,-50%);z-index:3}
+.stack img:nth-child(3){transform:translate(-50%,-50%) translateX(62%) rotate(10deg) scale(.9);z-index:2}
+.app:hover .stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-100%) rotate(-6deg) scale(.94)}
+.app:hover .stack img:nth-child(2){transform:translate(-50%,-50%) translateY(-4%) scale(1.04)}
+.app:hover .stack img:nth-child(3){transform:translate(-50%,-50%) translateX(100%) rotate(6deg) scale(.94)}
+.app .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 11px/1 var(--mono);text-transform:uppercase;padding:6px 9px;border-radius:99px;border:1px solid var(--line);color:#c9c9c1}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s,transform .25s}
 .btn.main{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .btn:hover{transform:translateY(-2px);border-color:var(--fg)}
 .btn.main:hover{background:var(--fg);border-color:var(--fg)}
 
-/* screenshot stack */
-.stack{position:relative;height:clamp(380px,44vw,560px);perspective:1400px}
-.stack img{position:absolute;left:50%;top:50%;width:clamp(150px,16vw,232px);aspect-ratio:9/16;object-fit:cover;border-radius:clamp(16px,1.6vw,24px);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 0 6px #050505;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-58%) rotate(-11deg) scale(.9);z-index:1}
-.stack img:nth-child(2){transform:translate(-50%,-50%) rotate(0) translateY(-2%);z-index:3}
-.stack img:nth-child(3){transform:translate(-50%,-50%) translateX(58%) rotate(11deg) scale(.9);z-index:2}
-.app:hover .stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-92%) rotate(-7deg) scale(.94)}
-.app:hover .stack img:nth-child(2){transform:translate(-50%,-50%) translateY(-6%) scale(1.03)}
-.app:hover .stack img:nth-child(3){transform:translate(-50%,-50%) translateX(92%) rotate(7deg) scale(.94)}
-.stack img:hover{z-index:5!important;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 0 6px #050505,0 0 0 8px var(--lime)}
-@media (max-width:900px){
-  .app,.app.flip{grid-template-columns:1fr}
-  .app.flip .info{order:0}
-  .app::before{right:-200px;top:auto;bottom:-260px;transform:none}
-  .stack{height:400px}
-  .stack img{width:150px}
-  .app:hover .stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-75%) rotate(-8deg) scale(.92)}
-  .app:hover .stack img:nth-child(3){transform:translate(-50%,-50%) translateX(75%) rotate(8deg) scale(.92)}
-}
+/* all-apps tile */
+.app.cta-tile{background:var(--lime);color:var(--ink);border-color:var(--lime);justify-content:space-between}
+.app.cta-tile::before{display:none}
+.cta-tile .k{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.cta-tile h3{font-size:clamp(44px,5vw,76px);line-height:.9;margin:22px 0 18px}
+.cta-tile p{margin:0;max-width:420px;font-weight:500}
+.cta-tile .icons{display:flex;margin-top:30px}
+.cta-tile .icons img{width:64px;height:64px;border-radius:16px;border:3px solid var(--lime);margin-right:-14px;background:#fff;transition:transform .35s}
+.cta-tile:hover .icons img:nth-child(1){transform:translateY(-6px) rotate(-6deg)}
+.cta-tile:hover .icons img:nth-child(2){transform:translateY(-10px)}
+.cta-tile:hover .icons img:nth-child(3){transform:translateY(-6px) rotate(6deg)}
+.cta-tile .arrow{position:absolute;right:28px;bottom:28px;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:26px;transition:transform .35s}
+.cta-tile:hover .arrow{transform:rotate(-45deg)}
 
-/* more work rows */
-.sub-h{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:80px 0 18px}
-.plist{border-top:1px solid var(--line)}
-.prow{position:relative;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:24px;padding:30px 12px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
-.prow::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
-.prow:hover::before{transform:scaleY(1)}
-.prow:hover{color:var(--ink)}
-.prow .n{font:500 13px/1 var(--mono);color:var(--dim);transition:color .3s}
-.prow:hover .n,.prow:hover .meta{color:var(--ink)}
-.prow h3{font:400 clamp(36px,5vw,72px)/.95 var(--display);text-transform:uppercase;margin:0;transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.prow:hover h3{transform:translateX(18px)}
-.prow .desc{margin:10px 0 0;max-width:620px;color:var(--dim);transition:color .3s}
-.prow:hover .desc{color:#1d1d1a}
-.prow .meta{font:500 12px/1.6 var(--mono);text-transform:uppercase;color:var(--dim);text-align:right;transition:color .3s}
-.prow .links{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
-.prow .links a{border:1px solid currentColor;border-radius:99px;padding:8px 14px;font:500 12px/1 var(--mono);text-transform:uppercase;transition:background .2s,color .2s}
-.prow:hover .links a:hover{background:var(--ink);color:var(--lime)}
-@media (max-width:760px){.prow{grid-template-columns:1fr;gap:10px}.prow .meta{text-align:left}.prow .links{justify-content:flex-start}}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.skills div{background:var(--bg);padding:28px;transition:background .3s}
-.skills div:hover{background:#121212}
-.skills h4{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--lime);margin:0 0 18px}
+/* toolkit */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skills div{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);transition:border-color .3s}
+.skills div:hover{border-color:#3a3a36}
+.skills h4{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--lime);margin:0 0 20px}
+.skills h4 span{color:var(--dim)}
 .skills ul{list-style:none;margin:0;padding:0}
-.skills li{font-size:18px;line-height:1.45;font-weight:500;padding:5px 0}
-.skills li .new{display:inline-block;margin-left:8px;font:500 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border-radius:4px;background:var(--lime);color:var(--ink);vertical-align:3px}
-.langs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-.langs span{padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--fg)}
-.legend{font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:0 0 22px;display:flex;align-items:center;gap:8px}
-.legend i{font-style:normal;padding:4px 6px;border-radius:4px;background:var(--lime);color:var(--ink);font-size:10px}
+.skills li{font-size:18px;line-height:1.4;font-weight:500;padding:7px 0;border-top:1px dashed var(--line)}
+.skills li:first-child{border-top:0}
+.langs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding:20px 28px;border:1px solid var(--line);border-radius:20px;font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.langs b{font-weight:500;margin-right:8px}
+.langs span{padding:8px 12px;border-radius:99px;background:#1a1a18;color:var(--fg)}
 @media (max-width:1000px){.skills{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.skills{grid-template-columns:1fr}}
 
 /* research */
-.research-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.research-top h2{margin:0}
-.feat{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:14px;margin-bottom:40px;background:linear-gradient(135deg,#141414,#0d0d0d);transition:border-color .3s}
+.res-top{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:40px}
+@media (max-width:900px){.res-top{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,44px);padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#151515,#0d0d0d);transition:border-color .3s}
 .feat:hover{border-color:var(--lime)}
-.feat .q{font:400 clamp(80px,12vw,170px)/.8 var(--display);color:var(--lime)}
-.feat small{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
-.feat h3{font-size:clamp(22px,2.6vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:14px 0}
+.feat .q{font:400 clamp(80px,9vw,140px)/.8 var(--display);color:var(--lime)}
+.feat small,.bridge small{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.feat h3{font-size:clamp(21px,2vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:12px 0}
 .feat p{margin:0;color:var(--dim)}
-@media (max-width:700px){.feat{grid-template-columns:1fr}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
+.bridge{display:flex;flex-direction:column;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:20px;background:var(--bg2);transition:border-color .3s}
+.bridge:hover{border-color:var(--lime)}
+.bridge h3{font:400 clamp(30px,3vw,44px)/1 var(--display);text-transform:uppercase;margin:12px 0}
+.bridge p{margin:0 0 18px;color:#c9c9c1}
+.flow{display:flex;align-items:center;gap:8px;margin-top:auto;font:500 11.5px/1 var(--mono);text-transform:uppercase}
+.flow span{padding:8px 10px;border-radius:8px;background:#1a1a18}
+.flow i{font-style:normal;color:var(--lime)}
+.pubs-h{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
 .pubs{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
-.pubs li{break-inside:avoid;padding:18px 0;border-top:1px solid var(--line)}
+.pubs li{break-inside:avoid;padding:16px 0;border-top:1px solid var(--line)}
 .pubs a{display:block;font-weight:500;line-height:1.35;transition:color .2s}
 .pubs a:hover{color:var(--lime)}
 .pubs .v{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--dim);text-transform:uppercase}
@@ -188,12 +185,14 @@ h2{font:400 clamp(48px,8vw,120px)/.9 var(--display);text-transform:uppercase;mar
 
 /* timeline */
 .tl{display:grid;border-top:1px solid var(--line)}
-.tl div{display:grid;grid-template-columns:220px 1fr auto;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl div{display:grid;grid-template-columns:200px 1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tl time{font:500 13px/1 var(--mono);color:var(--dim);text-transform:uppercase}
 .tl p{margin:0}
-.tl b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.tl b{font-size:21px;font-weight:600;letter-spacing:-.01em}
 .tl span{color:var(--dim)}
-.tl em{font-style:normal;font:500 13px/1 var(--mono);color:var(--lime)}
+.tl span a{border-bottom:1px solid var(--line)}
+.tl span a:hover{color:var(--lime);border-color:var(--lime)}
+.tl em{font-style:normal;font:500 13px/1 var(--mono);color:var(--lime);text-transform:uppercase}
 @media (max-width:760px){.tl div{grid-template-columns:1fr;gap:6px}}
 
 /* contact */
@@ -222,7 +221,13 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 <nav class="nav">
   <a href="#top">Tusher©</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#stack">Stack</a></li><li><a href="#research">Research</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul>
+    <li><a href="#apps"><span>01</span>Apps</a></li>
+    <li><a href="#toolkit"><span>02</span>Toolkit</a></li>
+    <li><a href="#research"><span>03</span>Research</a></li>
+    <li><a href="#path"><span>04</span>Path</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
 <header class="hero" id="top">
@@ -233,10 +238,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <span class="line"><span>that <span class="hl">think.</span></span></span>
   </h1>
   <div class="hero-foot">
-    <div>
-      <p><b>Md Mahbubur Rahman Tusher</b>, a software engineer working across mobile, web and AI. I build Flutter apps on Google Play, full-stack TypeScript products and LLM-powered features. I've also published 13 deep-learning papers.</p>
-      <div class="roles"><span>Flutter</span><span>Full-stack TS</span><span>AI engineering</span><span>ML research</span></div>
-    </div>
+    <p><b>Md Mahbubur Rahman Tusher</b>, software engineer. I build mobile apps, the backends behind them and the AI inside them, backed by 13 published deep-learning papers. Flutter engineer at Heavy Task, based in Cyberjaya, Malaysia.</p>
     <a class="badge" href="#contact"><i></i>Open to new roles</a>
   </div>
 </header>
@@ -245,160 +247,172 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <span>Flutter</span><span>TypeScript</span><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>LangChain</span><span>RAG</span><span>Firebase</span><span>PyTorch</span><span>TensorFlow</span><span>Dart</span>
 </div></div>
 
+<!-- What I do: the map for the rest of the page -->
 <section id="about">
-  <div class="eyebrow">About</div>
-  <div class="about">
-    <div class="rv">
-      <p class="big">I build software end to end: <em>mobile apps people use every day, type-safe web backends, and AI that actually ships.</em></p>
-      <p class="small">At <b>Heavy Task</b> I build cross-platform Flutter apps: offline-first data, Firestore sync, Riverpod state. I've recently added the full TypeScript stack (<b>Next.js, Node, PostgreSQL with Drizzle, Docker, Nginx</b>) and LLM engineering with <b>LangChain, RAG and agents</b>. Behind it all is a research habit: 13 papers on lightweight deep-learning models, from Bangladeshi traffic signs to handwritten Bangla. B.Sc. in CSE from BAUST, CGPA 3.82. Based in Cyberjaya, Malaysia.</p>
-    </div>
-    <div class="counts rv">
-      <div><b data-count="13">13</b><span>Publications</span></div>
-      <div><b data-count="3">3</b><span>Apps on Google Play</span></div>
-      <div><b data-count="1">1</b><span>Q1 first-author paper</span></div>
-      <div><b data-count="3.82" data-dec="2">3.82</b><span>CGPA / 4.00</span></div>
-    </div>
+  <div class="eyebrow">What I do</div>
+  <p class="intro rv">I build software end to end: <em>the app in your hand, the backend behind it, and the AI inside it.</em></p>
+  <div class="pillars">
+    <a class="pillar rv" href="#apps">
+      <span class="num">01</span>
+      <h3>Mobile apps</h3>
+      <p>Cross-platform Flutter apps for Android and iOS, from offline-first data to in-app payments.</p>
+      <p class="proof">3 apps live on Google Play<br>Flutter engineer at Heavy Task</p>
+      <span class="go">See the apps ↓</span>
+    </a>
+    <a class="pillar rv" href="#toolkit">
+      <span class="num">02</span>
+      <h3>Web &amp; backend</h3>
+      <p>Type-safe products from database to deployment: Next.js front ends, Node APIs, PostgreSQL, Docker.</p>
+      <p class="proof">TypeScript · Next.js · Node<br>PostgreSQL · Docker · Nginx</p>
+      <span class="go">See the toolkit ↓</span>
+    </a>
+    <a class="pillar rv" href="#research">
+      <span class="num">03</span>
+      <h3>AI &amp; research</h3>
+      <p>LLM features with LangChain, RAG and agents, and research on vision models small enough to run on a phone.</p>
+      <p class="proof">13 papers · 1 first-author Q1<br>Scientific Reports (Nature)</p>
+      <span class="go">See the research ↓</span>
+    </a>
+  </div>
+  <div class="counts rv">
+    <div><b data-count="3">3</b><span>Apps on Google Play</span></div>
+    <div><b data-count="13">13</b><span>Publications</span></div>
+    <div><b>2+</b><span>Years shipping Flutter</span></div>
+    <div><b data-count="3.82" data-dec="2">3.82</b><span>B.Sc. CGPA / 4.00</span></div>
   </div>
 </section>
 
-<section id="work">
-  <div class="eyebrow">Selected work</div>
-  <h2 class="rv">Live on<br>Google Play</h2>
+<section id="apps">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>01</b> Mobile apps</div><h2 class="rv">Live on<br>Google Play</h2></div>
+    <p>Built and published by me, end to end: design, Flutter code, Firebase back end and Play Store release.</p>
+  </div>
 
-  <div class="showcase">
+  <div class="apps">
     <article class="app rv" style="--accent:#4f46e5">
-      <div class="info">
-        <div class="top">
-          <img class="icon" src="assets/apps/gg-icon.jpg" alt="Grammar Gladiator icon" width="64" height="64">
-          <span class="idx"><b>01 / Flagship</b>Education · IELTS</span>
-        </div>
-        <h3>Grammar Gladiator</h3>
-        <p class="desc">IELTS prep turned into a sport: real-time 1v1 grammar battles, plus practice for all four skills.</p>
-        <ul class="pts">
-          <li>Live multiplayer matches synced through Firestore</li>
-          <li>Voice recognition that scores pronunciation as you speak</li>
-          <li>Reading, writing and listening drills, premium tier via Play Billing</li>
-        </ul>
-        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Voice AI</span><span>Play Billing</span><span>AdMob</span></div>
-        <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.grammar.gladiator" target="_blank" rel="noopener">Get it on Play ↗</a></div>
+      <div class="top">
+        <img class="icon" src="assets/apps/gg-icon.jpg" alt="" width="52" height="52">
+        <div><h3>Grammar Gladiator</h3><span class="cat">Education · IELTS prep</span></div>
       </div>
+      <p class="desc">IELTS prep as a sport: real-time 1v1 grammar battles, voice-scored speaking and practice for all four skills.</p>
       <div class="stack">
-        <img src="assets/apps/gg-2.png" alt="Grammar Gladiator: IELTS reading practice" loading="lazy">
-        <img src="assets/apps/gg-1.png" alt="Grammar Gladiator: all four IELTS skills" loading="lazy">
-        <img src="assets/apps/gg-3.png" alt="Grammar Gladiator: writing task 2" loading="lazy">
+        <img src="assets/apps/gg-2.png" alt="Grammar Gladiator reading practice screen" loading="lazy">
+        <img src="assets/apps/gg-1.png" alt="Grammar Gladiator skills screen" loading="lazy">
+        <img src="assets/apps/gg-3.png" alt="Grammar Gladiator writing task screen" loading="lazy">
+      </div>
+      <div class="foot">
+        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Voice AI</span><span>Billing</span></div>
+        <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.grammar.gladiator" target="_blank" rel="noopener">Play ↗</a></div>
       </div>
     </article>
 
-    <article class="app flip rv" style="--accent:#2563eb">
-      <div class="info">
-        <div class="top">
-          <img class="icon" src="assets/apps/wt-icon.jpg" alt="Warranty Receipt Tracker icon" width="64" height="64">
-          <span class="idx"><b>02 / Open source</b>Productivity</span>
-        </div>
-        <h3>Warranty Tracker</h3>
-        <p class="desc">Snap a receipt, and the app counts down every warranty so nothing expires unnoticed.</p>
-        <ul class="pts">
-          <li>Serverless: Flutter on Firebase, built with Clean Architecture</li>
-          <li>Firestore streams keep expiries and depreciation live across devices</li>
-          <li>Riverpod state, responsive on any screen size</li>
-        </ul>
-        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Riverpod</span><span>Clean Arch</span></div>
-        <div class="btns">
-          <a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker" target="_blank" rel="noopener">Get it on Play ↗</a>
-          <a class="btn" href="https://github.com/tusher100/Warranty_Receipt_Tracker" target="_blank" rel="noopener">Source code ↗</a>
-        </div>
+    <article class="app rv" style="--accent:#2563eb">
+      <div class="top">
+        <img class="icon" src="assets/apps/wt-icon.jpg" alt="" width="52" height="52">
+        <div><h3>Warranty Tracker</h3><span class="cat">Productivity · Open source</span></div>
       </div>
+      <p class="desc">Snap a receipt and every warranty counts down live, so nothing expires unnoticed. Clean Architecture on Firestore.</p>
       <div class="stack">
-        <img src="assets/apps/wt-2.png" alt="Warranty Tracker: snap a receipt" loading="lazy">
-        <img src="assets/apps/wt-1.png" alt="Warranty Tracker: all your warranties" loading="lazy">
-        <img src="assets/apps/wt-3.png" alt="Warranty Tracker: days left countdown" loading="lazy">
+        <img src="assets/apps/wt-2.png" alt="Warranty Tracker add receipt screen" loading="lazy">
+        <img src="assets/apps/wt-1.png" alt="Warranty Tracker vault screen" loading="lazy">
+        <img src="assets/apps/wt-3.png" alt="Warranty Tracker countdown screen" loading="lazy">
+      </div>
+      <div class="foot">
+        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Riverpod</span></div>
+        <div class="btns"><a class="btn" href="https://github.com/tusher100/Warranty_Receipt_Tracker" target="_blank" rel="noopener">Code ↗</a><a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker" target="_blank" rel="noopener">Play ↗</a></div>
       </div>
     </article>
 
     <article class="app rv" style="--accent:#16a34a">
-      <div class="info">
-        <div class="top">
-          <img class="icon" src="assets/apps/pv-icon.png" alt="ProVocab icon" width="64" height="64">
-          <span class="idx"><b>03 / Daily habit</b>Language learning</span>
-        </div>
-        <h3>ProVocab</h3>
-        <p class="desc">English vocabulary in your own language, built to be opened every day.</p>
-        <ul class="pts">
-          <li>Streaks, daily quizzes and achievements</li>
-          <li>Audio pronunciation and flip flashcards</li>
-          <li>Offline-first: dictionaries and progress cached with Hive</li>
-        </ul>
-        <div class="tags"><span>Flutter</span><span>Hive</span><span>Firebase</span></div>
-        <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.vocab_app" target="_blank" rel="noopener">Get it on Play ↗</a></div>
+      <div class="top">
+        <img class="icon" src="assets/apps/pv-icon.png" alt="" width="52" height="52">
+        <div><h3>ProVocab</h3><span class="cat">Language learning</span></div>
       </div>
+      <p class="desc">English vocabulary in your own language, with streaks, audio flashcards and daily quizzes. Works fully offline.</p>
       <div class="stack">
-        <img src="assets/apps/pv-1.png" alt="ProVocab: learn in your language" loading="lazy">
-        <img src="assets/apps/pv-2.png" alt="ProVocab: daily quizzes" loading="lazy">
-        <img src="assets/apps/pv-3.png" alt="ProVocab: hear every word" loading="lazy">
+        <img src="assets/apps/pv-1.png" alt="ProVocab language picker screen" loading="lazy">
+        <img src="assets/apps/pv-2.png" alt="ProVocab daily quiz screen" loading="lazy">
+        <img src="assets/apps/pv-3.png" alt="ProVocab flashcard screen" loading="lazy">
+      </div>
+      <div class="foot">
+        <div class="tags"><span>Flutter</span><span>Hive</span><span>Firebase</span></div>
+        <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.vocab_app" target="_blank" rel="noopener">Play ↗</a></div>
       </div>
     </article>
-  </div>
 
-  <p class="sub-h">More work</p>
-  <div class="plist">
-    <article class="prow rv">
-      <span class="n">04</span>
-      <div><h3>Traffic Sign AI</h3><p class="desc">My research, made usable: a lightweight CNN that classifies Bangladeshi traffic signs on-device, in real time.</p></div>
-      <div class="meta">TensorFlow · Keras · Flutter<div class="links"><a href="https://github.com/tusher100/classifications_app" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-    <article class="prow rv">
-      <span class="n">05</span>
-      <div><h3>InsightPro</h3><p class="desc">Field-service app: work orders, multi-step measurement forms with fractional inputs, satellite job map.</p></div>
-      <div class="meta">Flutter · SQLite · Maps<div class="links">Client work</div></div>
-    </article>
+    <a class="app cta-tile rv" href="https://play.google.com/store/apps/developer?id=T75" target="_blank" rel="noopener">
+      <div>
+        <span class="k">Developer page</span>
+        <h3>All my apps<br>on Google Play</h3>
+        <p>Install them, try them, leave a review. Each one is built and maintained by me.</p>
+      </div>
+      <div class="icons">
+        <img src="assets/apps/gg-icon.jpg" alt="" width="64" height="64">
+        <img src="assets/apps/wt-icon.jpg" alt="" width="64" height="64">
+        <img src="assets/apps/pv-icon.png" alt="" width="64" height="64">
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
-<section id="stack">
-  <div class="eyebrow">Stack</div>
-  <h2 class="rv">What I<br>build with</h2>
-  <p class="legend"><i>New</i> = recently added: full-stack TypeScript &amp; AI engineering</p>
+<section id="toolkit">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>02</b> Toolkit</div><h2 class="rv">What I<br>build with</h2></div>
+    <p>One engineer across the whole product: mobile, web, data and AI.</p>
+  </div>
   <div class="skills rv">
-    <div><h4>Mobile</h4><ul>
-      <li>Flutter · Dart</li><li>Riverpod / Provider</li><li>Clean Architecture</li><li>Firebase · Firestore</li><li>Hive · SQLite</li><li>Maps · AdMob · Play Billing</li>
+    <div><h4>Mobile <span>01</span></h4><ul>
+      <li>Flutter · Dart</li><li>Riverpod / Provider</li><li>Clean Architecture</li><li>Firebase · Firestore</li><li>Hive · SQLite</li><li>Maps · AdMob · Billing</li>
     </ul></div>
-    <div><h4>Web &amp; backend</h4><ul>
-      <li>TypeScript<span class="new">New</span></li><li>React · Next.js<span class="new">New</span></li><li>Node.js · Express<span class="new">New</span></li><li>REST API design</li><li>Auth &amp; multi-tenant SaaS<span class="new">New</span></li>
+    <div><h4>Web &amp; backend <span>02</span></h4><ul>
+      <li>TypeScript</li><li>React · Next.js</li><li>Node.js · Express</li><li>REST API design</li><li>Auth · multi-tenant SaaS</li>
     </ul></div>
-    <div><h4>AI &amp; ML</h4><ul>
-      <li>LLM apps · prompting<span class="new">New</span></li><li>LangChain · LangGraph<span class="new">New</span></li><li>RAG · embeddings · vector DBs<span class="new">New</span></li><li>AI agents · tool calling<span class="new">New</span></li><li>TensorFlow · Keras · PyTorch</li><li>NumPy · Pandas</li>
+    <div><h4>Data &amp; DevOps <span>02</span></h4><ul>
+      <li>PostgreSQL · SQL</li><li>Drizzle ORM</li><li>Docker · Compose</li><li>Nginx · VPS · CI/CD</li><li>MySQL · Git</li>
     </ul></div>
-    <div><h4>Data &amp; DevOps</h4><ul>
-      <li>PostgreSQL · SQL<span class="new">New</span></li><li>Drizzle ORM<span class="new">New</span></li><li>Docker · Compose<span class="new">New</span></li><li>Nginx · VPS · CI/CD<span class="new">New</span></li><li>MySQL · Git</li>
+    <div><h4>AI &amp; ML <span>03</span></h4><ul>
+      <li>LLM apps · prompting</li><li>LangChain · LangGraph</li><li>RAG · vector databases</li><li>AI agents · tool calling</li><li>TensorFlow · PyTorch</li><li>Keras · NumPy · Pandas</li>
     </ul></div>
   </div>
-  <div class="langs">Languages <span>Dart</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>C</span><span>C++</span></div>
+  <div class="langs rv"><b>Languages</b><span>Dart</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>C</span><span>C++</span></div>
 </section>
 
 <section id="research">
-  <div class="research-top">
-    <div><div class="eyebrow">Research</div><h2 class="rv">13 papers</h2></div>
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>03</b> AI &amp; research</div><h2 class="rv">13 papers</h2></div>
     <a class="badge" href="https://scholar.google.com/citations?user=IXJHDiYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
   </div>
-  <a class="feat rv" href="https://www.nature.com/articles/s41598-025-33038-y" target="_blank" rel="noopener">
-    <div class="q">Q1</div>
-    <div>
-      <small>Scientific Reports · Nature Portfolio · 2026 · First author</small>
-      <h3>Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach</h3>
-      <p>A compact CNN built for real-time sign recognition on resource-limited devices. Impact factor 3.88.</p>
-    </div>
-  </a>
+  <div class="res-top">
+    <a class="feat rv" href="https://www.nature.com/articles/s41598-025-33038-y" target="_blank" rel="noopener">
+      <div class="q">Q1</div>
+      <div>
+        <small>Scientific Reports · Nature Portfolio · 2026 · First author</small>
+        <h3>Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach</h3>
+        <p>A compact CNN built for real-time sign recognition on resource-limited devices. Impact factor 3.88.</p>
+      </div>
+    </a>
+    <a class="bridge rv" href="https://github.com/tusher100/classifications_app" target="_blank" rel="noopener">
+      <small>From paper to phone</small>
+      <h3>Traffic Sign AI</h3>
+      <p>The research, running in a Flutter app: on-device recognition in real time, no server needed.</p>
+      <div class="flow"><span>Paper</span><i>→</i><span>TF model</span><i>→</i><span>Flutter app</span></div>
+    </a>
+  </div>
+  <div class="pubs-h"><span>All publications</span><span>Newest first</span></div>
   <ul class="pubs" id="pubs"></ul>
 </section>
 
-<section>
-  <div class="eyebrow">Path</div>
+<section id="path">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>04</b> Path</div><h2 class="rv">Experience &amp;<br>education</h2></div>
+  </div>
   <div class="tl rv">
     <div><time>Feb 2024 — Now</time><p><b>Software Engineer, Flutter</b><br><span>Heavy Task · Remote</span></p><em>Current</em></div>
-    <div><time>Recent</time><p><b>Next Level Software Development with AI Engineering</b><br><span>Programming Hero · TypeScript, Next.js, PostgreSQL, Docker, LangChain, RAG</span></p><em>New</em></div>
-    <div><time>2019 — 2023</time><p><b>B.Sc. Computer Science &amp; Engineering</b><br><span>BAUST, Saidpur · Thesis on lightweight Bangla handwriting recognition</span></p><em>3.82</em></div>
-    <div><time>2016 — 2018</time><p><b>HSC</b><br><span>Brindaban Govt. College, Habiganj</span></p><em>4.67</em></div>
-    <div><time>Practice</time><p><b>Problem solving</b><br><span><a href="https://www.hackerrank.com/profile/Tusher_75" target="_blank" rel="noopener">HackerRank</a> 3★ · <a href="https://judge.beecrowd.com/en/profile/437723" target="_blank" rel="noopener">Beecrowd</a> 50+ solved · <a href="https://leetcode.com/u/mdmahbuburrahmantusher/" target="_blank" rel="noopener">LeetCode</a></span></p><em>★★★</em></div>
+    <div><time>2026</time><p><b>Next Level Software Development with AI Engineering</b><br><span>Programming Hero · TypeScript, Next.js, PostgreSQL, Docker, LangChain, RAG</span></p><em>Course</em></div>
+    <div><time>2019 — 2023</time><p><b>B.Sc. Computer Science &amp; Engineering</b><br><span>BAUST, Saidpur · Thesis on lightweight Bangla handwriting recognition</span></p><em>CGPA 3.82</em></div>
+    <div><time>2016 — 2018</time><p><b>Higher Secondary Certificate</b><br><span>Brindaban Govt. College, Habiganj</span></p><em>GPA 4.67</em></div>
+    <div><time>Practice</time><p><b>Problem solving</b><br><span><a href="https://www.hackerrank.com/profile/Tusher_75" target="_blank" rel="noopener">HackerRank</a> 3★ · <a href="https://judge.beecrowd.com/en/profile/437723" target="_blank" rel="noopener">Beecrowd</a> 50+ solved · <a href="https://leetcode.com/u/mdmahbuburrahmantusher/" target="_blank" rel="noopener">LeetCode</a></span></p><em>3★</em></div>
   </div>
 </section>
 
@@ -418,7 +432,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <script>
 const PUBS=[
  {y:2025,t:"ChatGPT in Research and Education: A SWOT Analysis of its Academic Impact",v:"CMES · Tech Science Press",q:"Q2",u:"https://www.techscience.com/CMES/online/detail/23492"},
- {y:2024,t:"Lightweight Model for Handwritten Bangladeshi City Names in Bangla Script",v:"Computers, Materials & Continua",q:"Q2 · 1st",u:"https://www.techscience.com/cmc/v80n2/57586/html"},
  {y:2025,t:"Deep Learning-Based Recognition of Recaptured Images for Digital Media Authentication",v:"ICCIT · IEEE",u:"https://ieeexplore.ieee.org/document/11491836"},
  {y:2025,t:"Bengali Fake News Detection: A Multi-Layered LSTM Ensemble Approach",v:"QPAIN · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11171927"},
  {y:2025,t:"Plant Disease Recognition from the Perspective of Bangladesh",v:"ECCE · IEEE",u:"https://ieeexplore.ieee.org/document/11013222"},
@@ -427,6 +440,7 @@ const PUBS=[
  {y:2025,t:"Deep Learning-Based Classification of Tomato Leaf Diseases for Precision Agriculture",v:"MECON · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11277029"},
  {y:2025,t:"Multi-Level Ensemble Learning for Fine-Grained Classification of Traditional Bangladeshi Dress",v:"EICT · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11355605"},
  {y:2025,t:"Lightweight Cryptographic Algorithm Analysis for Secure IoT Communication on ESP-32",v:"QPAIN · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11171742"},
+ {y:2024,t:"Lightweight Model for Handwritten Bangladeshi City Names in Bangla Script",v:"Computers, Materials & Continua",q:"Q2 · 1st",u:"https://www.techscience.com/cmc/v80n2/57586/html"},
  {y:2024,t:"Enhancing Bangla Sign Language Recognition with Max Voting Ensemble",v:"COMPAS · IEEE",u:"https://ieeexplore.ieee.org/document/10796802"},
  {y:2023,t:"Comparative Analysis of Deep Learning Models for Traffic Sign Recognition in Bangladesh",v:"BIM · Springer Nature",q:"1st",u:"https://link.springer.com/chapter/10.1007/978-981-99-8937-9_37"}
 ];

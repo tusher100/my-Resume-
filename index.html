@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 40px;position:relative}
-.hero h1{font:400 clamp(64px,15.5vw,250px)/.86 var(--display);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+.hero h1{font:400 clamp(60px,min(11vw,17.5vh),200px)/.86 var(--display);text-transform:uppercase;margin:0;letter-spacing:-.01em}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .line:nth-child(2)>span{animation-delay:.12s}
@@ -50,7 +50,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .hero h1 .hl{color:var(--lime)}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--fg)}
 @keyframes up{to{transform:none}}
-.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:36px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;opacity:0;animation:fade .8s .9s forwards}
+.quick a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(20,20,19,.75);transition:border-color .3s,background .3s,transform .3s}
+.quick a:hover{border-color:var(--lime);background:#151514;transform:translateY(-3px)}
+.quick .qn{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--lime)}
+.quick .qn i{font-style:normal;color:var(--dim);transition:color .3s,transform .3s}
+.quick a:hover .qn i{color:var(--lime);transform:translateY(3px)}
+.quick b{font:400 clamp(24px,2.2vw,32px)/1 var(--display);text-transform:uppercase;font-weight:400}
+.quick .qt{font:500 11.5px/1.4 var(--mono);text-transform:uppercase;color:var(--dim)}
+@media (max-width:760px){.quick{grid-template-columns:1fr;gap:8px}.quick a{padding:14px 16px}.hero .photo{position:static;width:92px;margin-bottom:28px;transform:rotate(3deg)}}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
 .hero-foot p{margin:0;max-width:560px;color:var(--dim);font-size:18px}
 .hero-foot p b{color:var(--fg);font-weight:500}
 .badge{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:10px 16px;transition:border-color .2s,color .2s}
@@ -214,7 +223,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .line>span{transform:none}.hero-foot,.photo{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .line>span{transform:none}.hero-foot,.photo,.quick{opacity:1}}
 </style>
 </head>
 <body>
@@ -241,6 +250,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <p><b>Md Mahbubur Rahman Tusher</b>, software engineer. I build mobile apps, the backends behind them and the AI inside them, backed by 13 published deep-learning papers. Flutter engineer at Heavy Task, based in Cyberjaya, Malaysia.</p>
     <a class="badge" href="#contact"><i></i>Open to new roles</a>
   </div>
+  <nav class="quick" aria-label="What I do">
+    <a href="#apps"><span class="qn">01 <i>↓</i></span><b>Mobile apps</b><span class="qt">Flutter · Firebase · 3 apps on Play</span></a>
+    <a href="#toolkit"><span class="qn">02 <i>↓</i></span><b>Web &amp; backend</b><span class="qt">TypeScript · Next.js · Node · PostgreSQL</span></a>
+    <a href="#research"><span class="qn">03 <i>↓</i></span><b>AI &amp; research</b><span class="qt">LangChain · RAG · 13 papers, Q1</span></a>
+  </nav>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track">
@@ -251,29 +265,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <section id="about">
   <div class="eyebrow">What I do</div>
   <p class="intro rv">I build software end to end: <em>the app in your hand, the backend behind it, and the AI inside it.</em></p>
-  <div class="pillars">
-    <a class="pillar rv" href="#apps">
-      <span class="num">01</span>
-      <h3>Mobile apps</h3>
-      <p>Cross-platform Flutter apps for Android and iOS, from offline-first data to in-app payments.</p>
-      <p class="proof">3 apps live on Google Play<br>Flutter engineer at Heavy Task</p>
-      <span class="go">See the apps ↓</span>
-    </a>
-    <a class="pillar rv" href="#toolkit">
-      <span class="num">02</span>
-      <h3>Web &amp; backend</h3>
-      <p>Type-safe products from database to deployment: Next.js front ends, Node APIs, PostgreSQL, Docker.</p>
-      <p class="proof">TypeScript · Next.js · Node<br>PostgreSQL · Docker · Nginx</p>
-      <span class="go">See the toolkit ↓</span>
-    </a>
-    <a class="pillar rv" href="#research">
-      <span class="num">03</span>
-      <h3>AI &amp; research</h3>
-      <p>LLM features with LangChain, RAG and agents, and research on vision models small enough to run on a phone.</p>
-      <p class="proof">13 papers · 1 first-author Q1<br>Scientific Reports (Nature)</p>
-      <span class="go">See the research ↓</span>
-    </a>
-  </div>
   <div class="counts rv">
     <div><b data-count="3">3</b><span>Apps on Google Play</span></div>
     <div><b data-count="13">13</b><span>Publications</span></div>

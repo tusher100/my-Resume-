@@ -6,8 +6,8 @@ Plain HTML, CSS and a small amount of JavaScript. No framework, no build step.
 
 ```
 index.html      content
-css/style.css   layout, type, light/dark themes
-js/main.js      theme toggle, local clock, publication filters, nav highlight
+assets/apps/    Google Play icons and screenshots
+
 assets/         images
 ```
 

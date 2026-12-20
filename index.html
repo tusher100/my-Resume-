@@ -1,382 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Md Mahbubur Rahman Tusher — Software Engineer & ML Researcher</title>
-  <meta name="description" content="Software engineer building cross-platform apps in Flutter, and deep-learning researcher with 13 publications including a first-author paper in Scientific Reports.">
-  <meta property="og:title" content="Md Mahbubur Rahman Tusher">
-  <meta property="og:description" content="Flutter engineer & deep-learning researcher. Apps on Google Play, papers in Scientific Reports, IEEE and Springer.">
-  <meta property="og:image" content="assets/tusher.jpg">
-  <meta name="theme-color" content="#f3efe6">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f3efe6'%3ET%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script>
-    (function () {
-      var t = localStorage.getItem('theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Mahbubur Rahman Tusher — Software Engineer · Mobile, Web &amp; AI</title>
+<meta name="description" content="Software engineer across mobile, web and AI. Flutter apps on Google Play, full-stack TypeScript, LLM and RAG systems, and 13 published deep-learning papers.">
+<meta property="og:title" content="Md Mahbubur Rahman Tusher — Ships apps that think">
+<meta property="og:description" content="Flutter apps on Google Play, full-stack TypeScript, LLM & RAG systems, 13 published deep-learning papers.">
+<meta property="og:image" content="assets/tusher.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d4ff3a'/%3E%3Ctext x='16' y='24' font-family='Impact,sans-serif' font-size='22' text-anchor='middle' fill='%230a0a0a'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#111110; --fg:#f2f2ec; --dim:#8a8a82; --line:#262624;
+  --lime:#d4ff3a; --ink:#0a0a0a;
+  --display:"Anton",Impact,sans-serif;
+  --sans:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);z-index:50;mix-blend-mode:difference;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:currentColor;transition:width .3s}
+.nav a:hover::after{width:100%}
+@media (max-width:700px){.nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 40px;position:relative}
+.hero h1{font:400 clamp(64px,15.5vw,250px)/.86 var(--display);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+.hero h1 .hl{color:var(--lime)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--fg)}
+@keyframes up{to{transform:none}}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:36px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
+.hero-foot p{margin:0;max-width:560px;color:var(--dim);font-size:18px}
+.hero-foot p b{color:var(--fg);font-weight:500}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.roles span{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--fg)}
+.badge{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:10px 16px;transition:border-color .2s,color .2s}
+a.badge:hover{border-color:var(--lime);color:var(--lime)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
+@keyframes fade{to{opacity:1}}
+.photo{position:absolute;right:var(--pad);top:110px;width:clamp(110px,13vw,190px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.1);border-radius:6px;transform:rotate(4deg);transition:transform .5s,filter .5s;opacity:0;animation:fade .8s .5s forwards}
+.photo:hover{transform:rotate(0) scale(1.04);filter:none}
+
+/* marquee */
+.marquee{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:40px -20px}
+.marquee .track{display:inline-flex;animation:scroll 40s linear infinite;padding:18px 0}
+.marquee span{font:400 clamp(28px,4vw,54px)/1 var(--display);text-transform:uppercase;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.marquee span::after{content:"✦";font-size:.6em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:110px var(--pad)}
+.eyebrow{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);display:flex;gap:14px;align-items:center;margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--lime)}
+h2{font:400 clamp(48px,8vw,120px)/.9 var(--display);text-transform:uppercase;margin:0 0 56px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,6vw,100px);align-items:start}
+.about .big{font-size:clamp(24px,2.6vw,38px);line-height:1.22;font-weight:500;letter-spacing:-.015em;margin:0}
+.about .big em{font-style:normal;color:var(--lime)}
+.about .small{color:var(--dim);margin:28px 0 0;max-width:560px}
+.about .small b{color:var(--fg);font-weight:500}
+.counts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.counts div{padding:26px 0;border-bottom:1px solid var(--line)}
+.counts div:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
+.counts div:nth-child(even){padding-left:24px}
+.counts b{display:block;font:400 clamp(56px,7vw,96px)/1 var(--display);color:var(--fg)}
+.counts span{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* app showcase */
+.showcase{display:grid;gap:28px}
+.app{--accent:#5b5bf0;position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px);border:1px solid var(--line);border-radius:22px;background:var(--bg2);overflow:hidden;isolation:isolate;transition:border-color .4s}
+.app::before{content:"";position:absolute;width:640px;height:640px;right:-120px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:.22;z-index:-1;transition:opacity .5s}
+.app:hover{border-color:#3a3a36}
+.app:hover::before{opacity:.38}
+.app.flip{grid-template-columns:1.05fr 1fr}
+.app.flip .info{order:2}
+.app.flip::before{right:auto;left:-120px}
+.app .top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.app .icon{width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);background:#fff}
+.app .idx{font:500 12px/1.5 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.app .idx b{display:block;color:var(--lime);font-weight:500}
+.app h3{font:400 clamp(44px,5.6vw,84px)/.92 var(--display);text-transform:uppercase;margin:0 0 16px}
+.app .desc{margin:0;color:#c9c9c1;font-size:18px;max-width:520px}
+.app ul.pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;max-width:520px}
+.app ul.pts li{position:relative;padding-left:22px;color:var(--dim);font-size:15.5px}
+.app ul.pts li::before{content:"→";position:absolute;left:0;color:var(--lime)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{font:500 11.5px/1 var(--mono);text-transform:uppercase;padding:7px 10px;border-radius:99px;border:1px solid var(--line);color:#c9c9c1}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font:500 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn.main{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn:hover{transform:translateY(-2px);border-color:var(--fg)}
+.btn.main:hover{background:var(--fg);border-color:var(--fg)}
+
+/* screenshot stack */
+.stack{position:relative;height:clamp(380px,44vw,560px);perspective:1400px}
+.stack img{position:absolute;left:50%;top:50%;width:clamp(150px,16vw,232px);aspect-ratio:9/16;object-fit:cover;border-radius:clamp(16px,1.6vw,24px);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 0 6px #050505;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-58%) rotate(-11deg) scale(.9);z-index:1}
+.stack img:nth-child(2){transform:translate(-50%,-50%) rotate(0) translateY(-2%);z-index:3}
+.stack img:nth-child(3){transform:translate(-50%,-50%) translateX(58%) rotate(11deg) scale(.9);z-index:2}
+.app:hover .stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-92%) rotate(-7deg) scale(.94)}
+.app:hover .stack img:nth-child(2){transform:translate(-50%,-50%) translateY(-6%) scale(1.03)}
+.app:hover .stack img:nth-child(3){transform:translate(-50%,-50%) translateX(92%) rotate(7deg) scale(.94)}
+.stack img:hover{z-index:5!important;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 0 6px #050505,0 0 0 8px var(--lime)}
+@media (max-width:900px){
+  .app,.app.flip{grid-template-columns:1fr}
+  .app.flip .info{order:0}
+  .app::before{right:-200px;top:auto;bottom:-260px;transform:none}
+  .stack{height:400px}
+  .stack img{width:150px}
+  .app:hover .stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-75%) rotate(-8deg) scale(.92)}
+  .app:hover .stack img:nth-child(3){transform:translate(-50%,-50%) translateX(75%) rotate(8deg) scale(.92)}
+}
+
+/* more work rows */
+.sub-h{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:80px 0 18px}
+.plist{border-top:1px solid var(--line)}
+.prow{position:relative;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:24px;padding:30px 12px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.prow::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.prow:hover::before{transform:scaleY(1)}
+.prow:hover{color:var(--ink)}
+.prow .n{font:500 13px/1 var(--mono);color:var(--dim);transition:color .3s}
+.prow:hover .n,.prow:hover .meta{color:var(--ink)}
+.prow h3{font:400 clamp(36px,5vw,72px)/.95 var(--display);text-transform:uppercase;margin:0;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.prow:hover h3{transform:translateX(18px)}
+.prow .desc{margin:10px 0 0;max-width:620px;color:var(--dim);transition:color .3s}
+.prow:hover .desc{color:#1d1d1a}
+.prow .meta{font:500 12px/1.6 var(--mono);text-transform:uppercase;color:var(--dim);text-align:right;transition:color .3s}
+.prow .links{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.prow .links a{border:1px solid currentColor;border-radius:99px;padding:8px 14px;font:500 12px/1 var(--mono);text-transform:uppercase;transition:background .2s,color .2s}
+.prow:hover .links a:hover{background:var(--ink);color:var(--lime)}
+@media (max-width:760px){.prow{grid-template-columns:1fr;gap:10px}.prow .meta{text-align:left}.prow .links{justify-content:flex-start}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skills div{background:var(--bg);padding:28px;transition:background .3s}
+.skills div:hover{background:#121212}
+.skills h4{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--lime);margin:0 0 18px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{font-size:18px;line-height:1.45;font-weight:500;padding:5px 0}
+.skills li .new{display:inline-block;margin-left:8px;font:500 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border-radius:4px;background:var(--lime);color:var(--ink);vertical-align:3px}
+.langs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.langs span{padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--fg)}
+.legend{font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:0 0 22px;display:flex;align-items:center;gap:8px}
+.legend i{font-style:normal;padding:4px 6px;border-radius:4px;background:var(--lime);color:var(--ink);font-size:10px}
+@media (max-width:1000px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.skills{grid-template-columns:1fr}}
+
+/* research */
+.research-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.research-top h2{margin:0}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:14px;margin-bottom:40px;background:linear-gradient(135deg,#141414,#0d0d0d);transition:border-color .3s}
+.feat:hover{border-color:var(--lime)}
+.feat .q{font:400 clamp(80px,12vw,170px)/.8 var(--display);color:var(--lime)}
+.feat small{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.feat h3{font-size:clamp(22px,2.6vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:14px 0}
+.feat p{margin:0;color:var(--dim)}
+@media (max-width:700px){.feat{grid-template-columns:1fr}}
+.pubs{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.pubs li{break-inside:avoid;padding:18px 0;border-top:1px solid var(--line)}
+.pubs a{display:block;font-weight:500;line-height:1.35;transition:color .2s}
+.pubs a:hover{color:var(--lime)}
+.pubs .v{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--dim);text-transform:uppercase}
+.pubs .tag{color:var(--ink);background:var(--lime);padding:1px 6px;border-radius:3px}
+@media (max-width:860px){.pubs{columns:1}}
+
+/* timeline */
+.tl{display:grid;border-top:1px solid var(--line)}
+.tl div{display:grid;grid-template-columns:220px 1fr auto;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl time{font:500 13px/1 var(--mono);color:var(--dim);text-transform:uppercase}
+.tl p{margin:0}
+.tl b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.tl span{color:var(--dim)}
+.tl em{font-style:normal;font:500 13px/1 var(--mono);color:var(--lime)}
+@media (max-width:760px){.tl div{grid-template-columns:1fr;gap:6px}}
+
+/* contact */
+.contact{text-align:center;padding-block:140px 60px}
+.contact .eyebrow{justify-content:center}
+.cta-wrap{display:inline-block;overflow:hidden}
+.cta{display:inline-block;font:400 clamp(64px,14vw,230px)/.85 var(--display);text-transform:uppercase;position:relative}
+.cta span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.cta .b{position:absolute;inset:0;color:var(--lime);transform:translateY(100%)}
+.cta-wrap:hover .a{transform:translateY(-100%)}
+.cta-wrap:hover .b{transform:none}
+.mail{display:block;margin-top:34px;font:500 clamp(15px,2vw,22px)/1.3 var(--mono);color:var(--dim);word-break:break-all}
+.mail:hover{color:var(--lime)}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:46px}
+.socials a{border:1px solid var(--line);border-radius:99px;padding:12px 22px;font:500 13px/1 var(--mono);text-transform:uppercase;transition:all .25s}
+.socials a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px var(--pad);border-top:1px solid var(--line);font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .line>span{transform:none}.hero-foot,.photo{opacity:1}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <div class="shell">
-    <!-- ───────── Identity column ───────── -->
-    <header class="side">
-      <div class="side-top">
-        <p class="kicker">Portfolio / 2026</p>
+<nav class="nav">
+  <a href="#top">Tusher©</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#stack">Stack</a></li><li><a href="#research">Research</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
 
-        <img class="portrait" src="assets/tusher.jpg" width="461" height="579"
-             alt="Portrait of Md Mahbubur Rahman Tusher">
+<header class="hero" id="top">
+  <img class="photo" src="assets/tusher.jpg" alt="Md Mahbubur Rahman Tusher">
+  <h1>
+    <span class="line"><span>Tusher</span></span>
+    <span class="line"><span class="outline">ships apps</span></span>
+    <span class="line"><span>that <span class="hl">think.</span></span></span>
+  </h1>
+  <div class="hero-foot">
+    <div>
+      <p><b>Md Mahbubur Rahman Tusher</b>, a software engineer working across mobile, web and AI. I build Flutter apps on Google Play, full-stack TypeScript products and LLM-powered features. I've also published 13 deep-learning papers.</p>
+      <div class="roles"><span>Flutter</span><span>Full-stack TS</span><span>AI engineering</span><span>ML research</span></div>
+    </div>
+    <a class="badge" href="#contact"><i></i>Open to new roles</a>
+  </div>
+</header>
 
-        <h1 class="name">Md Mahbubur<br>Rahman <em>Tusher</em></h1>
-        <p class="role">Software Engineer — Flutter &amp; Deep&nbsp;Learning</p>
-        <p class="lede">I ship mobile apps people use every day, and publish research on vision models small enough to run on them.</p>
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <span>Flutter</span><span>TypeScript</span><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>LangChain</span><span>RAG</span><span>Firebase</span><span>PyTorch</span><span>TensorFlow</span><span>Dart</span>
+</div></div>
 
-        <nav class="toc" aria-label="Sections">
-          <ol>
-            <li><a href="#about"><span>01</span>About</a></li>
-            <li><a href="#work"><span>02</span>Experience</a></li>
-            <li><a href="#projects"><span>03</span>Projects</a></li>
-            <li><a href="#research"><span>04</span>Research</a></li>
-            <li><a href="#education"><span>05</span>Education</a></li>
-            <li><a href="#contact"><span>06</span>Contact</a></li>
-          </ol>
-        </nav>
-      </div>
+<section id="about">
+  <div class="eyebrow">About</div>
+  <div class="about">
+    <div class="rv">
+      <p class="big">I build software end to end: <em>mobile apps people use every day, type-safe web backends, and AI that actually ships.</em></p>
+      <p class="small">At <b>Heavy Task</b> I build cross-platform Flutter apps: offline-first data, Firestore sync, Riverpod state. I've recently added the full TypeScript stack (<b>Next.js, Node, PostgreSQL with Drizzle, Docker, Nginx</b>) and LLM engineering with <b>LangChain, RAG and agents</b>. Behind it all is a research habit: 13 papers on lightweight deep-learning models, from Bangladeshi traffic signs to handwritten Bangla. B.Sc. in CSE from BAUST, CGPA 3.82. Based in Cyberjaya, Malaysia.</p>
+    </div>
+    <div class="counts rv">
+      <div><b data-count="13">13</b><span>Publications</span></div>
+      <div><b data-count="3">3</b><span>Apps on Google Play</span></div>
+      <div><b data-count="1">1</b><span>Q1 first-author paper</span></div>
+      <div><b data-count="3.82" data-dec="2">3.82</b><span>CGPA / 4.00</span></div>
+    </div>
+  </div>
+</section>
 
-      <div class="side-bottom">
-        <ul class="links">
-          <li><a href="https://github.com/tusher100" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/tusher100" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://scholar.google.com/citations?user=IXJHDiYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
-          <li><a href="mailto:mdmahbuburrahmantusher@gmail.com">Email</a></li>
+<section id="work">
+  <div class="eyebrow">Selected work</div>
+  <h2 class="rv">Live on<br>Google Play</h2>
+
+  <div class="showcase">
+    <article class="app rv" style="--accent:#4f46e5">
+      <div class="info">
+        <div class="top">
+          <img class="icon" src="assets/apps/gg-icon.jpg" alt="Grammar Gladiator icon" width="64" height="64">
+          <span class="idx"><b>01 / Flagship</b>Education · IELTS</span>
+        </div>
+        <h3>Grammar Gladiator</h3>
+        <p class="desc">IELTS prep turned into a sport: real-time 1v1 grammar battles, plus practice for all four skills.</p>
+        <ul class="pts">
+          <li>Live multiplayer matches synced through Firestore</li>
+          <li>Voice recognition that scores pronunciation as you speak</li>
+          <li>Reading, writing and listening drills, premium tier via Play Billing</li>
         </ul>
-        <div class="meta-row">
-          <p class="clock"><span class="dot" aria-hidden="true"></span>Cyberjaya, MY · <time id="clock">--:--</time></p>
-          <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
-            <span class="theme-light">Dark</span><span class="theme-dark">Light</span>
-          </button>
+        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Voice AI</span><span>Play Billing</span><span>AdMob</span></div>
+        <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.grammar.gladiator" target="_blank" rel="noopener">Get it on Play ↗</a></div>
+      </div>
+      <div class="stack">
+        <img src="assets/apps/gg-2.png" alt="Grammar Gladiator: IELTS reading practice" loading="lazy">
+        <img src="assets/apps/gg-1.png" alt="Grammar Gladiator: all four IELTS skills" loading="lazy">
+        <img src="assets/apps/gg-3.png" alt="Grammar Gladiator: writing task 2" loading="lazy">
+      </div>
+    </article>
+
+    <article class="app flip rv" style="--accent:#2563eb">
+      <div class="info">
+        <div class="top">
+          <img class="icon" src="assets/apps/wt-icon.jpg" alt="Warranty Receipt Tracker icon" width="64" height="64">
+          <span class="idx"><b>02 / Open source</b>Productivity</span>
+        </div>
+        <h3>Warranty Tracker</h3>
+        <p class="desc">Snap a receipt, and the app counts down every warranty so nothing expires unnoticed.</p>
+        <ul class="pts">
+          <li>Serverless: Flutter on Firebase, built with Clean Architecture</li>
+          <li>Firestore streams keep expiries and depreciation live across devices</li>
+          <li>Riverpod state, responsive on any screen size</li>
+        </ul>
+        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Riverpod</span><span>Clean Arch</span></div>
+        <div class="btns">
+          <a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker" target="_blank" rel="noopener">Get it on Play ↗</a>
+          <a class="btn" href="https://github.com/tusher100/Warranty_Receipt_Tracker" target="_blank" rel="noopener">Source code ↗</a>
         </div>
       </div>
-    </header>
+      <div class="stack">
+        <img src="assets/apps/wt-2.png" alt="Warranty Tracker: snap a receipt" loading="lazy">
+        <img src="assets/apps/wt-1.png" alt="Warranty Tracker: all your warranties" loading="lazy">
+        <img src="assets/apps/wt-3.png" alt="Warranty Tracker: days left countdown" loading="lazy">
+      </div>
+    </article>
 
-    <!-- ───────── Content column ───────── -->
-    <main id="main" class="content">
-
-      <section id="about" class="section">
-        <h2 class="label"><span>01</span>About</h2>
-        <div class="prose">
-          <p>I'm a software engineer who works in two registers. By day I build cross-platform apps in Flutter at <strong>Heavy Task</strong>: offline-first data layers, Firestore sync, Riverpod state, the unglamorous parts that make an app feel instant. Alongside that, I do deep-learning research on problems close to home: Bangladeshi traffic signs, handwritten Bangla city names, sign language and crop disease.</p>
-          <p>The two feed each other. My first-author paper in <em>Scientific Reports</em> introduces BanTrafficNet, a lightweight CNN; my traffic-sign app puts a model like it on a phone. I care about models small enough to ship, and apps solid enough to trust.</p>
-          <p>Originally from Habiganj, Bangladesh. Currently based in Cyberjaya, Malaysia.</p>
+    <article class="app rv" style="--accent:#16a34a">
+      <div class="info">
+        <div class="top">
+          <img class="icon" src="assets/apps/pv-icon.png" alt="ProVocab icon" width="64" height="64">
+          <span class="idx"><b>03 / Daily habit</b>Language learning</span>
         </div>
-
-        <dl class="stats">
-          <div><dt>Publications</dt><dd>13</dd></div>
-          <div><dt>Q1 journal, first author</dt><dd>1</dd></div>
-          <div><dt>Apps on Google Play</dt><dd>3</dd></div>
-          <div><dt>B.Sc. CGPA</dt><dd>3.82</dd></div>
-        </dl>
-
-        <div class="toolkit">
-          <h3 class="sub">Toolkit</h3>
-          <dl>
-            <div><dt>Languages</dt><dd>Dart, Python, C, C++, HTML, CSS</dd></div>
-            <div><dt>Mobile</dt><dd>Flutter, Riverpod / Provider, Clean Architecture, Google Maps, AdMob, Play Billing</dd></div>
-            <div><dt>Machine learning</dt><dd>TensorFlow, Keras, PyTorch, NumPy, Pandas, Matplotlib</dd></div>
-            <div><dt>Data &amp; cloud</dt><dd>Firebase / Firestore, SQLite, Hive, MySQL, REST APIs</dd></div>
-            <div><dt>Tools</dt><dd>Git, Android Studio, Google Colab, LaTeX</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section id="work" class="section">
-        <h2 class="label"><span>02</span>Experience</h2>
-        <article class="job">
-          <p class="when">Feb 2024 — Present</p>
-          <div>
-            <h3 class="job-title">Software Engineer, Flutter <span class="at">at</span> Heavy Task</h3>
-            <p class="where">Remote</p>
-            <ul class="bullets">
-              <li>Build and maintain cross-platform mobile apps in Flutter and Dart, shipping to both Android and iOS from one codebase.</li>
-              <li>Integrate REST APIs and third-party SDKs, with attention to efficient fetching and keeping local and remote data in sync.</li>
-              <li>Design interactive UI components that visualise real-time data.</li>
-            </ul>
-            <ul class="tags"><li>Flutter</li><li>Dart</li><li>REST</li><li>Android</li><li>iOS</li></ul>
-          </div>
-        </article>
-      </section>
-
-      <section id="projects" class="section">
-        <h2 class="label"><span>03</span>Selected projects</h2>
-
-        <article class="project featured">
-          <header class="project-head">
-            <span class="idx">P.01</span>
-            <h3>Grammar Gladiator</h3>
-            <span class="status">Live on Google Play</span>
-          </header>
-          <p class="project-sum">A gamified English and IELTS-prep app built around real-time 1v1 grammar battles.</p>
-          <ul class="bullets">
-            <li>Multiplayer matchmaking and battle state synced live through Firestore.</li>
-            <li>Speaking modules with voice recognition that scores pronunciation as you talk.</li>
-            <li>Multimodal flashcards and daily quizzes; premium tier through Google Play Billing.</li>
-          </ul>
-          <footer class="project-foot">
-            <ul class="tags"><li>Flutter</li><li>Firebase</li><li>Voice recognition</li><li>In-app purchases</li><li>AdMob</li></ul>
-            <p class="project-links"><a href="https://play.google.com/store/apps/details?id=com.grammar.gladiator" target="_blank" rel="noopener">Google Play ↗</a></p>
-          </footer>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <span class="idx">P.02</span>
-            <h3>Warranty Receipt Tracker</h3>
-            <span class="status">Live · Open source</span>
-          </header>
-          <p class="project-sum">Keep receipts and warranties in one place, and get told before they expire.</p>
-          <ul class="bullets">
-            <li>Serverless: Flutter front end on a Firebase back end, structured with Clean Architecture.</li>
-            <li>Firestore streams keep expiry dates and depreciation current across devices.</li>
-          </ul>
-          <footer class="project-foot">
-            <ul class="tags"><li>Flutter</li><li>Firebase</li><li>Riverpod</li><li>AdMob</li></ul>
-            <p class="project-links">
-              <a href="https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker" target="_blank" rel="noopener">Google Play ↗</a>
-              <a href="https://github.com/tusher100/Warranty_Receipt_Tracker" target="_blank" rel="noopener">Source ↗</a>
-            </p>
-          </footer>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <span class="idx">P.03</span>
-            <h3>Traffic Sign Recognition</h3>
-            <span class="status">Research → app</span>
-          </header>
-          <p class="project-sum">The research made usable: a lightweight CNN that classifies Bangladeshi traffic signs on-device.</p>
-          <ul class="bullets">
-            <li>Vision model trained in TensorFlow / Keras, sized for mobile inference.</li>
-            <li>Flutter app that runs the model in real time on the phone, no server round-trip.</li>
-          </ul>
-          <footer class="project-foot">
-            <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>CNN</li><li>Flutter</li></ul>
-            <p class="project-links"><a href="https://github.com/tusher100/classifications_app" target="_blank" rel="noopener">Source ↗</a></p>
-          </footer>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <span class="idx">P.04</span>
-            <h3>ProVocab: English → Bangla</h3>
-            <span class="status">Live on Google Play</span>
-          </header>
-          <p class="project-sum">A vocabulary app built for daily habit: streaks, quizzes and achievements.</p>
-          <ul class="bullets">
-            <li>Offline-first: personal dictionaries and flashcard progress cached locally with Hive.</li>
-          </ul>
-          <footer class="project-foot">
-            <ul class="tags"><li>Flutter</li><li>Firebase</li><li>Hive</li></ul>
-            <p class="project-links"><a href="https://play.google.com/store/apps/details?id=com.tusher.vocab_app" target="_blank" rel="noopener">Google Play ↗</a></p>
-          </footer>
-        </article>
-
-        <article class="project">
-          <header class="project-head">
-            <span class="idx">P.05</span>
-            <h3>InsightPro</h3>
-            <span class="status">Client work</span>
-          </header>
-          <p class="project-sum">A field-service app for managing work orders, schedules and client communication.</p>
-          <ul class="bullets">
-            <li>Multi-step measurement forms for doors and windows, with custom fractional inputs and validation.</li>
-            <li>Satellite map view with custom markers for tracking assigned jobs.</li>
-          </ul>
-          <footer class="project-foot">
-            <ul class="tags"><li>Flutter</li><li>REST</li><li>SQLite</li><li>Riverpod</li><li>Google Maps</li></ul>
-          </footer>
-        </article>
-
-        <p class="more"><a href="https://github.com/tusher100" target="_blank" rel="noopener">More on GitHub ↗</a></p>
-      </section>
-
-      <section id="research" class="section">
-        <h2 class="label"><span>04</span>Research</h2>
-        <div class="prose">
-          <p>Applied deep learning, mostly computer vision, with a bias toward lightweight models and datasets from Bangladesh. Thirteen papers across Nature Portfolio, Tech Science Press, Springer and IEEE.</p>
-        </div>
-
-        <div class="filters" role="group" aria-label="Filter publications">
-          <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All <span>13</span></button>
-          <button type="button" class="filter" data-filter="journal" aria-pressed="false">Journals <span>3</span></button>
-          <button type="button" class="filter" data-filter="first" aria-pressed="false">First author <span>3</span></button>
-          <button type="button" class="filter" data-filter="conference" aria-pressed="false">Conference &amp; preprint <span>10</span></button>
-        </div>
-
-        <ol class="pubs" id="pubs">
-          <li class="pub" data-kind="journal first">
-            <span class="year">2026</span>
-            <div>
-              <a class="pub-title" href="https://www.nature.com/articles/s41598-025-33038-y" target="_blank" rel="noopener">Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach</a>
-              <p class="venue"><em>Scientific Reports</em>, Vol. 16, Art. 31000 · Nature Portfolio <span class="badge">Q1 · IF 3.88</span></p>
-              <p class="authors"><b>M. M. R. Tusher</b>, F. A. Farid, H. M. Kafi, A. S. M. Miah, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="journal">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://www.techscience.com/CMES/online/detail/23492" target="_blank" rel="noopener">ChatGPT in Research and Education: A SWOT Analysis of its Academic Impact</a>
-              <p class="venue"><em>Computer Modeling in Engineering &amp; Sciences</em>, Vol. 143(3) · Tech Science Press <span class="badge">Q2 · IF 2.2</span></p>
-              <p class="authors">A. S. M. Miah, <b>M. M. R. Tusher</b>, M. M. Hossain, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/document/11491836" target="_blank" rel="noopener">Deep Learning-Based Recognition of Recaptured Images for Digital Media Authentication</a>
-              <p class="venue">28th ICCIT · IEEE</p>
-              <p class="authors">J. Islam, <b>M. M. R. Tusher</b>, M. M. Rahman, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/11171927" target="_blank" rel="noopener">Bengali Fake News Detection: A Multi-Layered LSTM Ensemble Approach</a>
-              <p class="venue">QPAIN 2025 · IEEE</p>
-              <p class="authors">S. R. Rinky, <b>M. M. R. Tusher</b>, M. M. Rahman, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/document/11013222" target="_blank" rel="noopener">Plant Disease Recognition from the Perspective of Bangladesh: A Comparative Study of Deep Learning Models and Ensemble Techniques</a>
-              <p class="venue">ECCE 2025 · IEEE</p>
-              <p class="authors">M. M. Rahman, <b>M. M. R. Tusher</b>, S. R. Rinky, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://arxiv.org/abs/2510.05835" target="_blank" rel="noopener">Code Smell Detection via Pearson Correlation and ML Hyperparameter Optimization</a>
-              <p class="venue">arXiv preprint</p>
-              <p class="authors">M. M. I. Bhuiyan, K. E. Hoque, R. Islam, <b>M. M. R. Tusher</b>, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/document/11276889" target="_blank" rel="noopener">Traffic Sign Classification Across Borders: Evaluating DenseNet201 on Belgium and Bangladesh Signs</a>
-              <p class="venue">MECON 2025 · IEEE</p>
-              <p class="authors">F. A. Farid, H. A. Karim, M. R. Bhuiyan, <b>M. M. R. Tusher</b></p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/11277029" target="_blank" rel="noopener">Deep Learning-Based Classification of Tomato Leaf Diseases for Precision Agriculture</a>
-              <p class="venue">iNVENTX / MECON 2025 · IEEE</p>
-              <p class="authors">F. A. Farid, M. R. Bhuiyan, F. Badie, D. Balaganesh, <b>M. M. R. Tusher</b>, H. A. Karim</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/11355605" target="_blank" rel="noopener">Multi-Level Ensemble Learning for Fine-Grained Classification of Traditional Bangladeshi Dress Using Deep Transfer Models</a>
-              <p class="venue">7th EICT · IEEE</p>
-              <p class="authors">M. M. Rahman, S. Biswas, S. N. M. Rayhan, M. S. Mia, <b>M. M. R. Tusher</b></p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2025</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/11171742" target="_blank" rel="noopener">Lightweight Cryptographic Algorithm Analysis for Secure IoT Communication on ESP-32 Platforms</a>
-              <p class="venue">QPAIN 2025 · IEEE</p>
-              <p class="authors">S. H. Rafat, M. N. Jarin, T. M. Mahdee, et al., <b>M. M. R. Tusher</b></p>
-            </div>
-          </li>
-          <li class="pub" data-kind="journal first">
-            <span class="year">2024</span>
-            <div>
-              <a class="pub-title" href="https://www.techscience.com/cmc/v80n2/57586/html" target="_blank" rel="noopener">Development of a Lightweight Model for Handwritten Dataset Recognition: Bangladeshi City Names in Bangla Script</a>
-              <p class="venue"><em>Computers, Materials &amp; Continua</em>, Vol. 80(2) · Tech Science Press <span class="badge">Q2 · IF 2.96</span></p>
-              <p class="authors"><b>M. M. R. Tusher</b>, F. A. Farid, M. Al-Hasan, A. S. M. Miah, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference">
-            <span class="year">2024</span>
-            <div>
-              <a class="pub-title" href="https://ieeexplore.ieee.org/document/10796802" target="_blank" rel="noopener">Enhancing Bangla Sign Language Recognition with Max Voting Ensemble</a>
-              <p class="venue">COMPAS 2024 · IEEE</p>
-              <p class="authors">R. Amin, <b>M. M. R. Tusher</b>, M. K. Syfullah, et al.</p>
-            </div>
-          </li>
-          <li class="pub" data-kind="conference first">
-            <span class="year">2023</span>
-            <div>
-              <a class="pub-title" href="https://link.springer.com/chapter/10.1007/978-981-99-8937-9_37" target="_blank" rel="noopener">A Comparative Analysis of Various Deep Learning Models for Traffic Signs Recognition from the Perspective of Bangladesh</a>
-              <p class="venue">Int. Conf. on Big Data, IoT and Machine Learning · Springer Nature</p>
-              <p class="authors"><b>M. M. R. Tusher</b>, H. M. Kafi, S. R. Rinky, et al.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="more"><a href="https://scholar.google.com/citations?user=IXJHDiYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile ↗</a></p>
-      </section>
-
-      <section id="education" class="section">
-        <h2 class="label"><span>05</span>Education</h2>
-        <article class="job">
-          <p class="when">2019 — 2023</p>
-          <div>
-            <h3 class="job-title">B.Sc. Engineering, Computer Science &amp; Engineering</h3>
-            <p class="where">Bangladesh Army University of Science and Technology (BAUST), Saidpur · CGPA 3.82 / 4.00</p>
-            <p class="note">Thesis: <em>Bangla Handwritten City Name Recognition featuring a Lightweight Architecture</em>, later published in Computers, Materials &amp; Continua.</p>
-          </div>
-        </article>
-        <article class="job compact">
-          <p class="when">2016 — 2018</p>
-          <div>
-            <h3 class="job-title">Higher Secondary Certificate</h3>
-            <p class="where">Brindaban Govt. College, Habiganj · GPA 4.67 / 5.00</p>
-          </div>
-        </article>
-        <article class="job compact">
-          <p class="when">2014 — 2016</p>
-          <div>
-            <h3 class="job-title">Secondary School Certificate</h3>
-            <p class="where">Habiganj Govt. High School · GPA 5.00 / 5.00</p>
-          </div>
-        </article>
-
-        <h3 class="sub">Problem solving</h3>
-        <ul class="practice">
-          <li><a href="https://www.hackerrank.com/profile/Tusher_75" target="_blank" rel="noopener">HackerRank</a><span>3★ Problem Solving</span></li>
-          <li><a href="https://judge.beecrowd.com/en/profile/437723" target="_blank" rel="noopener">Beecrowd</a><span>50+ problems solved</span></li>
-          <li><a href="https://leetcode.com/u/mdmahbuburrahmantusher/" target="_blank" rel="noopener">LeetCode</a><span>Profile</span></li>
+        <h3>ProVocab</h3>
+        <p class="desc">English vocabulary in your own language, built to be opened every day.</p>
+        <ul class="pts">
+          <li>Streaks, daily quizzes and achievements</li>
+          <li>Audio pronunciation and flip flashcards</li>
+          <li>Offline-first: dictionaries and progress cached with Hive</li>
         </ul>
-      </section>
-
-      <section id="contact" class="section contact">
-        <h2 class="label"><span>06</span>Contact</h2>
-        <p class="contact-line">Open to software engineering roles and research collaborations. The fastest way to reach me is email.</p>
-        <div class="mail">
-          <a class="mail-link" href="mailto:mdmahbuburrahmantusher@gmail.com">mdmahbuburrahmantusher<wbr>@gmail.com</a>
-          <button type="button" class="copy" id="copy" data-email="mdmahbuburrahmantusher@gmail.com">Copy</button>
-        </div>
-      </section>
-
-      <footer class="foot">
-        <p>Written and built by hand with HTML, CSS and a little JavaScript. Set in Instrument Serif, Geist &amp; Geist Mono.</p>
-        <p>© <span id="year">2026</span> Md Mahbubur Rahman Tusher</p>
-      </footer>
-    </main>
+        <div class="tags"><span>Flutter</span><span>Hive</span><span>Firebase</span></div>
+        <div class="btns"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.tusher.vocab_app" target="_blank" rel="noopener">Get it on Play ↗</a></div>
+      </div>
+      <div class="stack">
+        <img src="assets/apps/pv-1.png" alt="ProVocab: learn in your language" loading="lazy">
+        <img src="assets/apps/pv-2.png" alt="ProVocab: daily quizzes" loading="lazy">
+        <img src="assets/apps/pv-3.png" alt="ProVocab: hear every word" loading="lazy">
+      </div>
+    </article>
   </div>
 
-  <script src="js/main.js" defer></script>
+  <p class="sub-h">More work</p>
+  <div class="plist">
+    <article class="prow rv">
+      <span class="n">04</span>
+      <div><h3>Traffic Sign AI</h3><p class="desc">My research, made usable: a lightweight CNN that classifies Bangladeshi traffic signs on-device, in real time.</p></div>
+      <div class="meta">TensorFlow · Keras · Flutter<div class="links"><a href="https://github.com/tusher100/classifications_app" target="_blank" rel="noopener">Code ↗</a></div></div>
+    </article>
+    <article class="prow rv">
+      <span class="n">05</span>
+      <div><h3>InsightPro</h3><p class="desc">Field-service app: work orders, multi-step measurement forms with fractional inputs, satellite job map.</p></div>
+      <div class="meta">Flutter · SQLite · Maps<div class="links">Client work</div></div>
+    </article>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="eyebrow">Stack</div>
+  <h2 class="rv">What I<br>build with</h2>
+  <p class="legend"><i>New</i> = recently added: full-stack TypeScript &amp; AI engineering</p>
+  <div class="skills rv">
+    <div><h4>Mobile</h4><ul>
+      <li>Flutter · Dart</li><li>Riverpod / Provider</li><li>Clean Architecture</li><li>Firebase · Firestore</li><li>Hive · SQLite</li><li>Maps · AdMob · Play Billing</li>
+    </ul></div>
+    <div><h4>Web &amp; backend</h4><ul>
+      <li>TypeScript<span class="new">New</span></li><li>React · Next.js<span class="new">New</span></li><li>Node.js · Express<span class="new">New</span></li><li>REST API design</li><li>Auth &amp; multi-tenant SaaS<span class="new">New</span></li>
+    </ul></div>
+    <div><h4>AI &amp; ML</h4><ul>
+      <li>LLM apps · prompting<span class="new">New</span></li><li>LangChain · LangGraph<span class="new">New</span></li><li>RAG · embeddings · vector DBs<span class="new">New</span></li><li>AI agents · tool calling<span class="new">New</span></li><li>TensorFlow · Keras · PyTorch</li><li>NumPy · Pandas</li>
+    </ul></div>
+    <div><h4>Data &amp; DevOps</h4><ul>
+      <li>PostgreSQL · SQL<span class="new">New</span></li><li>Drizzle ORM<span class="new">New</span></li><li>Docker · Compose<span class="new">New</span></li><li>Nginx · VPS · CI/CD<span class="new">New</span></li><li>MySQL · Git</li>
+    </ul></div>
+  </div>
+  <div class="langs">Languages <span>Dart</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>C</span><span>C++</span></div>
+</section>
+
+<section id="research">
+  <div class="research-top">
+    <div><div class="eyebrow">Research</div><h2 class="rv">13 papers</h2></div>
+    <a class="badge" href="https://scholar.google.com/citations?user=IXJHDiYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+  </div>
+  <a class="feat rv" href="https://www.nature.com/articles/s41598-025-33038-y" target="_blank" rel="noopener">
+    <div class="q">Q1</div>
+    <div>
+      <small>Scientific Reports · Nature Portfolio · 2026 · First author</small>
+      <h3>Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach</h3>
+      <p>A compact CNN built for real-time sign recognition on resource-limited devices. Impact factor 3.88.</p>
+    </div>
+  </a>
+  <ul class="pubs" id="pubs"></ul>
+</section>
+
+<section>
+  <div class="eyebrow">Path</div>
+  <div class="tl rv">
+    <div><time>Feb 2024 — Now</time><p><b>Software Engineer, Flutter</b><br><span>Heavy Task · Remote</span></p><em>Current</em></div>
+    <div><time>Recent</time><p><b>Next Level Software Development with AI Engineering</b><br><span>Programming Hero · TypeScript, Next.js, PostgreSQL, Docker, LangChain, RAG</span></p><em>New</em></div>
+    <div><time>2019 — 2023</time><p><b>B.Sc. Computer Science &amp; Engineering</b><br><span>BAUST, Saidpur · Thesis on lightweight Bangla handwriting recognition</span></p><em>3.82</em></div>
+    <div><time>2016 — 2018</time><p><b>HSC</b><br><span>Brindaban Govt. College, Habiganj</span></p><em>4.67</em></div>
+    <div><time>Practice</time><p><b>Problem solving</b><br><span><a href="https://www.hackerrank.com/profile/Tusher_75" target="_blank" rel="noopener">HackerRank</a> 3★ · <a href="https://judge.beecrowd.com/en/profile/437723" target="_blank" rel="noopener">Beecrowd</a> 50+ solved · <a href="https://leetcode.com/u/mdmahbuburrahmantusher/" target="_blank" rel="noopener">LeetCode</a></span></p><em>★★★</em></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">Contact</div>
+  <a class="cta-wrap" href="mailto:mdmahbuburrahmantusher@gmail.com"><span class="cta"><span class="a">Let's talk</span><span class="b" aria-hidden="true">Let's talk</span></span></a>
+  <a class="mail" href="mailto:mdmahbuburrahmantusher@gmail.com">mdmahbuburrahmantusher@gmail.com</a>
+  <div class="socials">
+    <a href="https://github.com/tusher100" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/tusher100" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=IXJHDiYAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+    <a href="https://play.google.com/store/apps/developer?id=T75" target="_blank" rel="noopener">Google Play</a>
+  </div>
+</section>
+<footer><span>© <span id="yr">2026</span> Md Mahbubur Rahman Tusher</span><span id="clock">Cyberjaya</span></footer>
+
+<script>
+const PUBS=[
+ {y:2025,t:"ChatGPT in Research and Education: A SWOT Analysis of its Academic Impact",v:"CMES · Tech Science Press",q:"Q2",u:"https://www.techscience.com/CMES/online/detail/23492"},
+ {y:2024,t:"Lightweight Model for Handwritten Bangladeshi City Names in Bangla Script",v:"Computers, Materials & Continua",q:"Q2 · 1st",u:"https://www.techscience.com/cmc/v80n2/57586/html"},
+ {y:2025,t:"Deep Learning-Based Recognition of Recaptured Images for Digital Media Authentication",v:"ICCIT · IEEE",u:"https://ieeexplore.ieee.org/document/11491836"},
+ {y:2025,t:"Bengali Fake News Detection: A Multi-Layered LSTM Ensemble Approach",v:"QPAIN · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11171927"},
+ {y:2025,t:"Plant Disease Recognition from the Perspective of Bangladesh",v:"ECCE · IEEE",u:"https://ieeexplore.ieee.org/document/11013222"},
+ {y:2025,t:"Code Smell Detection via Pearson Correlation and ML Hyperparameter Optimization",v:"arXiv",u:"https://arxiv.org/abs/2510.05835"},
+ {y:2025,t:"Traffic Sign Classification Across Borders: DenseNet201 on Belgium and Bangladesh Signs",v:"MECON · IEEE",u:"https://ieeexplore.ieee.org/document/11276889"},
+ {y:2025,t:"Deep Learning-Based Classification of Tomato Leaf Diseases for Precision Agriculture",v:"MECON · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11277029"},
+ {y:2025,t:"Multi-Level Ensemble Learning for Fine-Grained Classification of Traditional Bangladeshi Dress",v:"EICT · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11355605"},
+ {y:2025,t:"Lightweight Cryptographic Algorithm Analysis for Secure IoT Communication on ESP-32",v:"QPAIN · IEEE",u:"https://ieeexplore.ieee.org/abstract/document/11171742"},
+ {y:2024,t:"Enhancing Bangla Sign Language Recognition with Max Voting Ensemble",v:"COMPAS · IEEE",u:"https://ieeexplore.ieee.org/document/10796802"},
+ {y:2023,t:"Comparative Analysis of Deep Learning Models for Traffic Sign Recognition in Bangladesh",v:"BIM · Springer Nature",q:"1st",u:"https://link.springer.com/chapter/10.1007/978-981-99-8937-9_37"}
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById('pubs').innerHTML=PUBS.map(p=>`
+ <li><a href="${p.u}" target="_blank" rel="noopener">${esc(p.t)} ↗</a><div class="v"><span>${p.y}</span><span>${esc(p.v)}</span>${p.q?`<span class="tag">${p.q}</span>`:""}</div></li>`).join("");
+
+// seamless marquee
+const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+
+// reveal + count-up
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  if(!reduce)e.target.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,d=+(el.dataset.dec||0),t0=performance.now();
+    (function f(t){const k=Math.min((t-t0)/1400,1);el.textContent=(to*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)});
+  io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+const ck=document.getElementById('clock'),fm=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuala_Lumpur'});
+const tick=()=>ck.textContent='Cyberjaya · '+fm.format(new Date());tick();setInterval(tick,15000);
+</script>
 </body>
 </html>

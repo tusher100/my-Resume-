@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .quick a:hover .qn i{color:var(--lime);transform:translateY(3px)}
 .quick b{font:400 clamp(24px,2.2vw,32px)/1 var(--display);text-transform:uppercase;font-weight:400}
 .quick .qt{font:500 11.5px/1.4 var(--mono);text-transform:uppercase;color:var(--dim)}
-@media (max-width:760px){.quick{grid-template-columns:1fr;gap:8px}.quick a{padding:14px 16px}.hero .photo{position:static;width:176px;margin-bottom:28px;transform:rotate(2deg)}.photo figcaption{font-size:9.5px;letter-spacing:.02em}}
+@media (max-width:760px){.quick{grid-template-columns:1fr;gap:8px}.quick a{padding:14px 16px}.hero .photo{position:static;width:200px;margin-bottom:28px;transform:rotate(2deg)}.photo figcaption{font-size:9.5px;letter-spacing:.02em}}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
 .hero-foot p{margin:0;max-width:560px;color:var(--dim);font-size:18px}
 .hero-foot p b{color:var(--fg);font-weight:500}
@@ -68,15 +68,16 @@ a.badge:hover{border-color:var(--lime);color:var(--lime)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
 @keyframes fade{to{opacity:1}}
-.photo{position:absolute;right:var(--pad);top:104px;width:clamp(150px,14vw,214px);margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:#141413;box-shadow:0 30px 60px -24px rgba(0,0,0,.9);transform:rotate(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s;opacity:0;animation:fade .8s .5s forwards}
+.photo{position:absolute;right:var(--pad);top:104px;width:clamp(180px,17vw,250px);margin:0;padding:9px;border:1px solid var(--line);border-radius:14px;background:#141413;box-shadow:0 30px 60px -24px rgba(0,0,0,.9);transform:rotate(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s;opacity:0;animation:fade .8s .5s forwards}
 .photo:hover{transform:rotate(0) translateY(-6px);border-color:var(--lime)}
-.photo .ph{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--lime)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:multiply;transition:filter .5s,transform .6s}
-.photo:hover img{filter:none;mix-blend-mode:normal;transform:scale(1.04)}
-.photo figcaption{display:flex;flex-direction:column;gap:5px;padding:10px 4px 2px;font:500 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
-.photo figcaption b{color:var(--fg);font-weight:500;font-size:11.5px}
-.photo figcaption span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.photo figcaption i{width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
+.photo .ph{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#fff}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s}
+.photo:hover img{transform:scale(1.04)}
+.photo figcaption{display:flex;flex-direction:column;gap:7px;padding:11px 4px 3px;font:500 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.photo figcaption b{color:var(--fg);font:400 22px/1 var(--display);letter-spacing:.02em}
+.photo figcaption .meta{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.photo figcaption .meta span{display:inline-flex;align-items:center;gap:5px}
+.photo figcaption svg{width:12px;height:12px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* marquee */
 .marquee{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:40px -20px}
@@ -262,7 +263,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <header class="hero" id="top">
   <figure class="photo">
     <div class="ph"><img src="assets/tusher.jpg" alt="Md Mahbubur Rahman Tusher" width="461" height="579"></div>
-    <figcaption><b>Md M. R. Tusher</b><span><i></i>Cyberjaya, MY · <time id="hero-clock">--:--</time></span></figcaption>
+    <figcaption><b>Tusher</b><span class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cyberjaya, MY</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time id="hero-clock">--:--</time></span></span></figcaption>
   </figure>
   <h1>
     <span class="line"><span>Tusher</span></span>

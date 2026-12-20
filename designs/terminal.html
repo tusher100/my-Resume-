@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tusher@portfolio:~</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e0c; --panel:#0f1411; --bar:#151b17; --line:#1f2a23;
+  --fg:#c9d8cc; --dim:#5d7264; --green:#5cf28f; --amber:#ffb454; --cyan:#62d5ff; --red:#ff6b6b; --pink:#ff8fd0;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#14261b 0%,var(--bg) 60%);color:var(--fg);font:400 14.5px/1.6 var(--mono);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(98,213,255,.4)}
+a:hover{background:var(--cyan);color:var(--bg);border-color:transparent}
+::selection{background:var(--green);color:var(--bg)}
+
+.wrap{flex:1;display:grid;grid-template-columns:260px 1fr;gap:0;max-width:1280px;width:100%;margin:28px auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(92,242,143,.04),0 0 120px -40px rgba(92,242,143,.25);min-height:0}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;margin:0;border-radius:0;border:0}.tree{display:none}}
+
+/* title bar */
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar .t{flex:1;text-align:center}
+.bar .r{color:var(--green)}
+
+/* file tree */
+.tree{border-right:1px solid var(--line);padding:16px 0;font-size:13px;overflow:auto;background:#0d120f}
+.tree h6{margin:0 0 10px;padding:0 18px;font-size:11px;letter-spacing:.12em;color:var(--dim);font-weight:600}
+.tree button{all:unset;display:flex;gap:8px;align-items:center;width:100%;padding:4px 18px;cursor:pointer;color:var(--fg);box-sizing:border-box}
+.tree button:hover{background:rgba(92,242,143,.07);color:var(--green)}
+.tree button.on{background:rgba(92,242,143,.11);color:var(--green);box-shadow:inset 2px 0 0 var(--green)}
+.tree .d{color:var(--amber)}
+.tree .ind{padding-left:36px}
+.tree .ext{color:var(--dim)}
+.me{margin:22px 18px 0;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.me img{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) sepia(.4) hue-rotate(70deg) saturate(2) brightness(.95);border:1px solid var(--line)}
+.me div{font-size:12px;line-height:1.4;color:var(--dim)}
+.me b{color:var(--fg);font-weight:600}
+.stat{margin:14px 18px 0;font-size:11.5px;color:var(--dim);line-height:1.8}
+.stat span{color:var(--green)}
+
+/* terminal */
+.term{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
+.out{flex:1;overflow:auto;padding:22px 26px 8px;scroll-behavior:smooth}
+.out::-webkit-scrollbar{width:10px}.out::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+.term::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
+.ln{white-space:pre-wrap;word-break:break-word;margin:0}
+.p{color:var(--green)}.p b{color:var(--cyan);font-weight:400}
+.dim{color:var(--dim)}.g{color:var(--green)}.a{color:var(--amber)}.c{color:var(--cyan)}.r{color:var(--red)}.k{color:var(--pink)}
+.h{color:var(--fg);font-weight:800}
+.ascii{color:var(--green);font-size:clamp(5.5px,1.05vw,13px);line-height:1.02;text-shadow:0 0 8px rgba(92,242,143,.3);margin:4px 0 14px;font-weight:600}
+.block{margin:8px 0 18px;padding-left:14px;border-left:2px solid var(--line)}
+.card{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.015)}
+.card .tt{color:var(--amber);font-weight:600}
+.bar-chart{color:var(--green)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:0}}
+
+/* input */
+.in{display:flex;align-items:center;gap:10px;padding:12px 26px 6px;border-top:1px solid var(--line);background:#0d120f}
+.in label{color:var(--green);white-space:nowrap}
+.in label b{color:var(--cyan);font-weight:400}
+.in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 26px 14px;background:#0d120f}
+.chips button{all:unset;cursor:pointer;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;color:var(--dim)}
+.chips button:hover{color:var(--bg);background:var(--green);border-color:var(--green)}
+.blink{display:inline-block;width:.6em;height:1.1em;background:var(--green);vertical-align:-3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+footer{text-align:center;font-size:11.5px;color:var(--dim);padding:0 0 18px}
+@media (max-width:860px){footer{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><i></i><i></i><i></i><span class="t">tusher@portfolio: ~ — zsh — 120×40</span><span class="r" id="clock">●</span></div>
+
+  <aside class="tree" aria-label="Files">
+    <h6>EXPLORER</h6>
+    <button data-cmd="about"><span class="d">▾</span> ~/tusher</button>
+    <button class="ind" data-cmd="about">📄 about<span class="ext">.md</span></button>
+    <button class="ind" data-cmd="experience">📄 experience<span class="ext">.log</span></button>
+    <button class="ind" data-cmd="projects"><span class="d">▸</span> projects/</button>
+    <button class="ind" data-cmd="papers"><span class="d">▸</span> papers/</button>
+    <button class="ind" data-cmd="skills">📄 skills<span class="ext">.json</span></button>
+    <button class="ind" data-cmd="education">📄 education<span class="ext">.yml</span></button>
+    <button class="ind" data-cmd="contact">📄 contact<span class="ext">.sh</span></button>
+    <div class="me">
+      <img src="../assets/tusher.jpg" alt="Md Mahbubur Rahman Tusher">
+      <div><b>Md M. R. Tusher</b><br>Flutter · ML research</div>
+    </div>
+    <div class="stat">
+      papers&nbsp;&nbsp;&nbsp;<span>13</span><br>
+      q1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>1 (first author)</span><br>
+      apps&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>3 on Google Play</span><br>
+      cgpa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>3.82 / 4.00</span><br>
+      loc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>Cyberjaya, MY</span>
+    </div>
+  </aside>
+
+  <main class="term">
+    <div class="out" id="out" aria-live="polite"></div>
+    <form class="in" id="form" autocomplete="off">
+      <label for="cmd">tusher@portfolio:<b>~</b>$</label>
+      <input id="cmd" spellcheck="false" aria-label="Type a command" placeholder="type 'help' or click a command below">
+    </form>
+    <div class="chips" id="chips"></div>
+  </main>
+</div>
+<footer>Tip: ↑ / ↓ for history · Tab to autocomplete · try <span class="g">sudo hire tusher</span></footer>
+
+<script>
+const $=s=>document.querySelector(s), out=$('#out'), input=$('#cmd');
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+const PROJECTS=[
+ {id:"grammar-gladiator",n:"Grammar Gladiator",d:"Real-time 1v1 grammar battles for English & IELTS learners. Voice recognition scores pronunciation live; flashcards, daily quizzes, premium tier via Play Billing.",t:["flutter","firebase","voice-ai","in-app-purchases","admob"],l:[["https://play.google.com/store/apps/details?id=com.grammar.gladiator","play-store"]]},
+ {id:"warranty-tracker",n:"Warranty Receipt Tracker",d:"Serverless asset tracker: receipts and warranties in one place, expiry alerts. Clean Architecture, Riverpod, Firestore streams.",t:["flutter","firebase","riverpod","admob"],l:[["https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker","play-store"],["https://github.com/tusher100/Warranty_Receipt_Tracker","source"]]},
+ {id:"traffic-sign-ai",n:"Traffic Sign Recognition",d:"Lightweight CNN (TensorFlow/Keras) for Bangladeshi traffic signs, deployed in a Flutter app for real-time on-device inference.",t:["python","tensorflow","keras","cnn","flutter"],l:[["https://github.com/tusher100/classifications_app","source"]]},
+ {id:"provocab",n:"ProVocab: English → Bangla",d:"Vocabulary app built for daily habit: streaks, quizzes, achievements. Offline-first with Hive local cache.",t:["flutter","hive","firebase"],l:[["https://play.google.com/store/apps/details?id=com.tusher.vocab_app","play-store"]]},
+ {id:"insightpro",n:"InsightPro",d:"Field-service app: work orders, schedules, multi-step measurement forms with fractional inputs, satellite map with custom markers.",t:["flutter","rest","sqlite","riverpod","google-maps"],l:[]}
+];
+const PUBS=[
+ [2026,"Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach","Scientific Reports (Nature)","Q1 · IF 3.88 · 1st author","https://www.nature.com/articles/s41598-025-33038-y"],
+ [2025,"ChatGPT in Research and Education: A SWOT Analysis of its Academic Impact","CMES (Tech Science)","Q2 · IF 2.2","https://www.techscience.com/CMES/online/detail/23492"],
+ [2025,"Deep Learning-Based Recognition of Recaptured Images for Digital Media Authentication","ICCIT · IEEE","","https://ieeexplore.ieee.org/document/11491836"],
+ [2025,"Bengali Fake News Detection: A Multi-Layered LSTM Ensemble Approach","QPAIN · IEEE","","https://ieeexplore.ieee.org/abstract/document/11171927"],
+ [2025,"Plant Disease Recognition from the Perspective of Bangladesh","ECCE · IEEE","","https://ieeexplore.ieee.org/document/11013222"],
+ [2025,"Code Smell Detection via Pearson Correlation and ML Hyperparameter Optimization","arXiv","","https://arxiv.org/abs/2510.05835"],
+ [2025,"Traffic Sign Classification Across Borders: DenseNet201 on Belgium and Bangladesh Signs","MECON · IEEE","","https://ieeexplore.ieee.org/document/11276889"],
+ [2025,"Deep Learning-Based Classification of Tomato Leaf Diseases for Precision Agriculture","MECON · IEEE","","https://ieeexplore.ieee.org/abstract/document/11277029"],
+ [2025,"Multi-Level Ensemble Learning for Fine-Grained Classification of Traditional Bangladeshi Dress","EICT · IEEE","","https://ieeexplore.ieee.org/abstract/document/11355605"],
+ [2025,"Lightweight Cryptographic Algorithm Analysis for Secure IoT Communication on ESP-32","QPAIN · IEEE","","https://ieeexplore.ieee.org/abstract/document/11171742"],
+ [2024,"Lightweight Model for Handwritten Bangladeshi City Names in Bangla Script","Computers, Materials & Continua","Q2 · IF 2.96 · 1st author","https://www.techscience.com/cmc/v80n2/57586/html"],
+ [2024,"Enhancing Bangla Sign Language Recognition with Max Voting Ensemble","COMPAS · IEEE","","https://ieeexplore.ieee.org/document/10796802"],
+ [2023,"Comparative Analysis of Deep Learning Models for Traffic Sign Recognition in Bangladesh","BIM · Springer Nature","1st author","https://link.springer.com/chapter/10.1007/978-981-99-8937-9_37"]
+];
+
+const BANNER=String.raw`
+ ████████╗██╗   ██╗███████╗██╗  ██╗███████╗██████╗
+ ╚══██╔══╝██║   ██║██╔════╝██║  ██║██╔════╝██╔══██╗
+    ██║   ██║   ██║███████╗███████║█████╗  ██████╔╝
+    ██║   ██║   ██║╚════██║██╔══██║██╔══╝  ██╔══██╗
+    ██║   ╚██████╔╝███████║██║  ██║███████╗██║  ██║
+    ╚═╝    ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝`;
+
+const bar=(n,max=10)=>'█'.repeat(n)+'<span class="dim">'+'░'.repeat(max-n)+'</span>';
+
+const C={
+ help:()=>`<div class="block"><span class="h">Available commands</span>
+${[["about","who I am"],["experience","where I work"],["projects","apps I've shipped"],["open &lt;name&gt;","details for one project"],["papers","all 13 publications"],["papers --q1","journal papers only"],["skills","tech I use"],["education","degrees & grades"],["contact","get in touch"],["socials","GitHub, LinkedIn, Scholar"],["clear","clear the screen"]].map(([a,b])=>`  <span class="g">${a.padEnd(16).replace(/&lt;name&gt;/,'<span class="a">&lt;name&gt;</span>')}</span><span class="dim">${b}</span>`).join("\n")}</div>`,
+ about:()=>`<div class="block"><span class="h">Md Mahbubur Rahman Tusher</span> <span class="dim">— Software Engineer · Flutter & Deep Learning</span>
+
+I ship cross-platform apps people open every day, and publish research on
+vision models small enough to run on them.
+
+<span class="a">›</span> By day: Flutter at <span class="c">Heavy Task</span>. Offline-first data, Firestore sync, Riverpod.
+<span class="a">›</span> Research: lightweight CNNs for Bangladeshi traffic signs, Bangla handwriting,
+  sign language, crop disease. <span class="g">13 papers</span>, incl. a first-author Q1 in <i>Scientific Reports</i>.
+<span class="a">›</span> From Habiganj, Bangladesh. Now in <span class="c">Cyberjaya, Malaysia</span>.
+
+<span class="dim">next →</span> <span class="g">projects</span> · <span class="g">papers</span> · <span class="g">contact</span></div>`,
+ experience:()=>`<div class="block"><span class="dim">$ git log --author=tusher --oneline</span>
+<span class="a">● Feb 2024 → HEAD</span>  <span class="h">Software Engineer, Flutter</span> @ <span class="c">Heavy Task</span> <span class="dim">(remote)</span>
+  <span class="g">+</span> build & maintain cross-platform apps for Android and iOS from one codebase
+  <span class="g">+</span> integrate REST APIs & third-party SDKs; keep local and remote data in sync
+  <span class="g">+</span> design interactive UI components for real-time data
+<span class="a">● Dec 2023</span>        <span class="h">B.Sc. CSE</span>, BAUST — graduated, CGPA 3.82</div>`,
+ projects:()=>`<div class="block"><span class="dim">$ ls -la ~/projects</span>
+${PROJECTS.map((p,i)=>`<span class="dim">drwxr-xr-x</span>  <span class="a">${p.id.padEnd(20)}</span> ${esc(p.n)}`).join("\n")}
+
+<span class="dim">run</span> <span class="g">open grammar-gladiator</span> <span class="dim">(or any name above) for details</span>
+${PROJECTS.map(p=>`<div class="card"><span class="tt">${esc(p.n)}</span>  <span class="dim">${p.t.map(x=>'#'+x).join(' ')}</span>
+${esc(p.d)}${p.l.length?"\n"+p.l.map(([u,t])=>L(u,t+' ↗')).join('  '):"\n<span class='dim'>client work · private</span>"}</div>`).join("")}</div>`,
+ open:(a)=>{const p=PROJECTS.find(x=>x.id===a||x.id.startsWith(a||'#'));
+   if(!p)return `<span class="r">open: project not found:</span> ${esc(a||'')}\n<span class="dim">try:</span> ${PROJECTS.map(x=>'<span class="g">'+x.id+'</span>').join(' ')}`;
+   return `<div class="card"><span class="tt">${esc(p.n)}</span>\n${esc(p.d)}\n<span class="dim">stack:</span> ${p.t.map(x=>'<span class="k">'+x+'</span>').join(', ')}\n${p.l.map(([u,t])=>L(u,t+' ↗')).join('  ')||'<span class="dim">client work · private</span>'}</div>`},
+ papers:(a)=>{let list=PUBS;if(a==='--q1'||a==='--journal')list=PUBS.filter(p=>/Q\d/.test(p[3]));if(a==='--first')list=PUBS.filter(p=>/1st/.test(p[3]));
+   return `<div class="block"><span class="dim">$ cat papers/*.bib | sort -r</span>   <span class="dim">(${list.length} of 13 · flags: --q1 --first)</span>
+${list.map(p=>`<span class="a">[${p[0]}]</span> ${L(p[4],esc(p[1]))}\n       <span class="dim">${esc(p[2])}</span>${p[3]?'  <span class="g">'+p[3]+'</span>':''}`).join("\n")}
+
+${L("https://scholar.google.com/citations?user=IXJHDiYAAAAJ&hl=en","google-scholar ↗")}</div>`},
+ skills:()=>`<div class="block"><span class="dim">$ cat skills.json | jq</span>
+${[["flutter / dart",10],["firebase",9],["python",9],["tensorflow / keras",8],["riverpod",8],["pytorch",7],["sqlite / hive",8],["c / c++",6]].map(([k,v])=>`<div class="row"><span class="c">${k}</span><span class="bar-chart">${bar(v)}</span></div>`).join("")}
+<span class="dim">also:</span> REST, Clean Architecture, Google Maps, AdMob, Play Billing, NumPy, Pandas, Git, LaTeX</div>`,
+ education:()=>`<div class="block"><span class="dim">$ cat education.yml</span>
+<span class="k">bsc:</span>
+  degree: <span class="a">"B.Sc. Engineering, Computer Science & Engineering"</span>
+  school: <span class="a">"Bangladesh Army University of Science and Technology"</span>
+  years:  2019–2023
+  cgpa:   <span class="g">3.82 / 4.00</span>
+  thesis: <span class="a">"Bangla handwritten city name recognition, lightweight architecture"</span>
+<span class="k">hsc:</span>   { school: Brindaban Govt. College, gpa: <span class="g">4.67</span> }
+<span class="k">ssc:</span>   { school: Habiganj Govt. High School, gpa: <span class="g">5.00</span> }
+<span class="k">practice:</span>
+  - ${L("https://www.hackerrank.com/profile/Tusher_75","hackerrank")}  3★ problem solving
+  - ${L("https://judge.beecrowd.com/en/profile/437723","beecrowd")}    50+ solved
+  - ${L("https://leetcode.com/u/mdmahbuburrahmantusher/","leetcode")}</div>`,
+ contact:()=>`<div class="block"><span class="dim">$ ./contact.sh</span>
+<span class="g">✔</span> open to software engineering roles & research collaborations
+<span class="g">✔</span> fastest reply: email
+
+  email     ${L("mailto:mdmahbuburrahmantusher@gmail.com","mdmahbuburrahmantusher@gmail.com")}
+  linkedin  ${L("https://linkedin.com/in/tusher100","linkedin.com/in/tusher100")}
+  github    ${L("https://github.com/tusher100","github.com/tusher100")}</div>`,
+ socials:()=>`  ${L("https://github.com/tusher100","github")}  ${L("https://linkedin.com/in/tusher100","linkedin")}  ${L("https://scholar.google.com/citations?user=IXJHDiYAAAAJ&hl=en","scholar")}`,
+ whoami:()=>`tusher <span class="dim">— run</span> <span class="g">about</span>`,
+ ls:()=>`<span class="c">about.md</span>  <span class="c">experience.log</span>  <span class="a">projects/</span>  <span class="a">papers/</span>  <span class="c">skills.json</span>  <span class="c">education.yml</span>  <span class="g">contact.sh</span>`,
+ sudo:(a)=>/hire/.test(a||'')?`<span class="g">[sudo] permission granted.</span> Excellent decision.\nOpening mail client… ${L("mailto:mdmahbuburrahmantusher@gmail.com?subject=Let's%20work%20together","compose ↗")}`:`<span class="r">tusher is not in the sudoers file.</span> <span class="dim">This incident will be reported. (try: sudo hire tusher)</span>`,
+ clear:()=>{out.innerHTML='';return null},
+ date:()=>new Date().toString(),
+ echo:(a,raw)=>esc(raw.slice(5)),
+};
+C.cv=C.about;C.work=C.projects;C.publications=C.papers;C.research=C.papers;C.cat=(a)=>C[(a||'').replace(/\..*/,'').replace('/','')]?.()??`<span class="r">cat: ${esc(a||'')}: no such file</span>`;C.cd=(a)=>C[(a||'').replace(/\/$/,'')]?.()??`<span class="dim">~</span>`;
+
+const print=h=>{const d=document.createElement('div');d.className='ln';d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight};
+const hist=[];let hi=0;
+function run(raw,echo=true){
+  raw=raw.trim(); if(echo)print(`<span class="p">tusher@portfolio:<b>~</b>$</span> ${esc(raw)}`);
+  if(!raw)return; hist.push(raw);hi=hist.length;
+  const [c,...rest]=raw.split(/\s+/), arg=rest.join(' ');
+  const fn=C[c.toLowerCase()]; const r=fn?fn(arg,raw):`<span class="r">command not found:</span> ${esc(c)}  <span class="dim">— type</span> <span class="g">help</span>`;
+  if(r!==null)print(r);
+  document.querySelectorAll('.tree button').forEach(b=>b.classList.toggle('on',b.dataset.cmd===c&&b.classList.contains('ind')));
+}
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();run(input.value);input.value=''});
+input.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'){hi=Math.max(0,hi-1);input.value=hist[hi]||'';e.preventDefault()}
+  if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);input.value=hist[hi]||''}
+  if(e.key==='Tab'){e.preventDefault();const v=input.value,m=[...Object.keys(C),...PROJECTS.map(p=>'open '+p.id)].filter(k=>k.startsWith(v));if(m.length===1)input.value=m[0]+' ';else if(m.length)print('<span class="dim">'+m.join('  ')+'</span>')}
+});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{run(b.dataset.cmd);input.focus()}));
+$('#chips').innerHTML=['help','about','projects','papers','papers --q1','skills','education','contact','clear'].map(c=>`<button data-c="${c}">${c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){run(b.dataset.c);}});
+document.querySelector('.term').addEventListener('click',e=>{if(!e.target.closest('a,button')&&!getSelection().toString())input.focus()});
+
+const fm=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuala_Lumpur'});
+const tick=()=>$('#clock').textContent='● online · MYT '+fm.format(new Date());tick();setInterval(tick,15000);
+
+// boot sequence
+(async()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+  const boot=[["[  ok  ] mounting /home/tusher","g"],["[  ok  ] loading flutter-sdk, tensorflow, firebase","g"],["[  ok  ] indexing 13 papers, 5 projects","g"],["[ info ] last login: today from Cyberjaya, MY","dim"]];
+  for(const [t,c] of boot){print(`<span class="${c}">${t}</span>`);await wait(170)}
+  print(`<pre class="ascii">${BANNER}</pre>`);
+  await wait(200);
+  const typed=document.createElement('div');typed.className='ln';out.appendChild(typed);
+  const msg='Software Engineer — Flutter & Deep Learning. Welcome.';
+  for(let i=0;i<=msg.length;i++){typed.innerHTML=`<span class="h">${esc(msg.slice(0,i))}</span><span class="blink"></span>`;await wait(22)}
+  typed.innerHTML=`<span class="h">${msg}</span>`;
+  print(`<span class="dim">Type</span> <span class="g">help</span> <span class="dim">to see commands, or click one below.</span>\n`);
+  run('about');
+  input.focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>

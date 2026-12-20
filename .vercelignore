@@ -1,0 +1,7 @@
+*.pdf
+scripts/
+.github/
+README.md
+.gitignore
+.env*
+.vercel

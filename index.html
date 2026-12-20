@@ -12,13 +12,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d4ff3a'/%3E%3Ctext x='16' y='24' font-family='Impact,sans-serif' font-size='22' text-anchor='middle' fill='%230a0a0a'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0a0a; --bg2:#111110; --fg:#f2f2ec; --dim:#8a8a82; --line:#262624;
   --lime:#d4ff3a; --ink:#0a0a0a;
   --display:"Anton",Impact,sans-serif;
   --sans:"Inter Tight",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
   --pad:clamp(20px,4vw,56px);
 }
@@ -61,8 +62,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .quick .qt{font:500 11.5px/1.4 var(--mono);text-transform:uppercase;color:var(--dim)}
 @media (max-width:760px){.quick{grid-template-columns:1fr;gap:8px}.quick a{padding:14px 16px}.hero .photo{position:static;width:200px;margin-bottom:28px;transform:rotate(2deg)}.photo figcaption{font-size:9.5px;letter-spacing:.02em}}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
-.hero-foot p{margin:0;max-width:560px;color:var(--dim);font-size:18px}
-.hero-foot p b{color:var(--fg);font-weight:500}
+.hero-foot p{margin:0;max-width:640px;color:var(--dim);font:400 clamp(21px,1.75vw,26px)/1.25 var(--serif)}
+.hero-foot p em{color:var(--lime)}
+.hero-foot p b{color:var(--fg);font-weight:400}
 .badge{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:10px 16px;transition:border-color .2s,color .2s}
 a.badge:hover{border-color:var(--lime);color:var(--lime)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:ping 2s infinite}
@@ -98,12 +100,13 @@ section{padding:110px var(--pad)}
 .eyebrow b{color:var(--lime);font-weight:500}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--lime)}
 h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;margin:0}
-.sec-head p{margin:0;max-width:380px;color:var(--dim);text-align:right}
+.sec-head p{margin:0;max-width:400px;color:var(--dim);text-align:right;font:italic 400 21px/1.25 var(--serif)}
 @media (max-width:760px){.sec-head{grid-template-columns:1fr}.sec-head p{text-align:left}}
 
 /* what I do */
-.intro{font-size:clamp(26px,3.2vw,46px);line-height:1.15;font-weight:500;letter-spacing:-.02em;max-width:1100px;margin:0 0 56px}
-.intro em{font-style:normal;color:var(--lime)}
+.intro{font:400 clamp(34px,4.6vw,68px)/1.04 var(--serif);letter-spacing:-.01em;max-width:1150px;margin:0 0 56px;color:var(--dim)}
+.intro b{font-weight:400;color:var(--fg)}
+.intro em{color:var(--lime)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pillar{position:relative;display:flex;flex-direction:column;padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);transition:border-color .3s,transform .3s}
 .pillar:hover{border-color:var(--lime);transform:translateY(-4px)}
@@ -137,7 +140,8 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .app .icon{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;flex:none}
 .app h3{font:400 clamp(28px,2.6vw,38px)/1 var(--display);text-transform:uppercase;margin:0}
 .app .cat{display:block;margin-top:4px;font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
-.app .desc{grid-area:desc;font-size:15.5px;margin:14px 0 0;color:#c9c9c1;max-width:520px}
+.app .desc{grid-area:desc;font:400 19px/1.25 var(--serif);margin:14px 0 0;color:#c9c9c1;max-width:520px}
+.app .desc em{color:var(--fg)}
 .stack{grid-area:stack;position:relative;height:250px}
 .stack img{position:absolute;left:50%;top:50%;width:112px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px -18px rgba(0,0,0,.9),0 0 0 5px #050505;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .stack img:nth-child(1){transform:translate(-50%,-50%) translateX(-62%) rotate(-10deg) scale(.9);z-index:1}
@@ -164,7 +168,7 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .app.cta-tile::before{display:none}
 .cta-tile .k{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .cta-tile h3{font-size:clamp(34px,3.6vw,56px);line-height:.9;margin:16px 0 12px}
-.cta-tile p{margin:0;max-width:420px;font-weight:500}
+.cta-tile p{margin:0;max-width:420px;font:italic 400 21px/1.2 var(--serif)}
 .cta-tile .icons{display:flex;margin-top:16px}
 .cta-tile .icons img{width:64px;height:64px;border-radius:16px;border:3px solid var(--lime);margin-right:-14px;background:#fff;transition:transform .35s}
 .cta-tile:hover .icons img:nth-child(1){transform:translateY(-6px) rotate(-6deg)}
@@ -180,7 +184,7 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .skills h4{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--lime);margin:0 0 20px}
 .skills h4 span{color:var(--dim)}
 .skills ul{list-style:none;margin:0;padding:0}
-.skills li{font-size:18px;line-height:1.4;font-weight:500;padding:7px 0;border-top:1px dashed var(--line)}
+.skills li{font:400 21px/1.3 var(--serif);padding:7px 0;border-top:1px dashed var(--line)}
 .skills li:first-child{border-top:0}
 .langs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding:20px 28px;border:1px solid var(--line);border-radius:20px;font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 .langs b{font-weight:500;margin-right:8px}
@@ -197,20 +201,20 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .feat small,.bridge small{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
 .feat .ftag{display:inline-block;margin-bottom:12px;padding:5px 10px;border-radius:4px;background:var(--lime);color:var(--ink);font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .feat small{display:block}
-.feat h3{font-size:clamp(21px,2vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:12px 0}
-.feat p{margin:0;color:var(--dim)}
+.feat h3{font:400 clamp(26px,2.4vw,36px)/1.08 var(--serif);margin:12px 0}
+.feat p{margin:0;color:var(--dim);font:italic 400 19px/1.3 var(--serif)}
 @media (max-width:600px){.feat{grid-template-columns:1fr}}
 .bridge{display:flex;flex-direction:column;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:20px;background:var(--bg2);transition:border-color .3s}
 .bridge:hover{border-color:var(--lime)}
 .bridge h3{font:400 clamp(30px,3vw,44px)/1 var(--display);text-transform:uppercase;margin:12px 0}
-.bridge p{margin:0 0 18px;color:#c9c9c1}
+.bridge p{margin:0 0 18px;color:#c9c9c1;font:400 19px/1.3 var(--serif)}
 .flow{display:flex;align-items:center;gap:8px;margin-top:auto;font:500 11.5px/1 var(--mono);text-transform:uppercase}
 .flow span{padding:8px 10px;border-radius:8px;background:#1a1a18}
 .flow i{font-style:normal;color:var(--lime)}
 .pubs-h{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
 .pubs{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
 .pubs li{break-inside:avoid;padding:16px 0;border-top:1px solid var(--line)}
-.pubs a{display:block;font-weight:500;line-height:1.35;transition:color .2s}
+.pubs a{display:block;font:400 20px/1.22 var(--serif);transition:color .2s}
 .pubs a:hover{color:var(--lime)}
 .pubs .v{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--dim);text-transform:uppercase}
 .pubs .tag{color:var(--ink);background:var(--lime);padding:1px 6px;border-radius:3px}
@@ -223,8 +227,9 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .tl div{display:grid;grid-template-columns:200px 1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tl time{font:500 13px/1 var(--mono);color:var(--dim);text-transform:uppercase}
 .tl p{margin:0}
-.tl b{font-size:21px;font-weight:600;letter-spacing:-.01em}
-.tl span{color:var(--dim)}
+.tl b{font:400 clamp(24px,2.3vw,32px)/1.1 var(--serif)}
+.tl span{display:block;margin-top:8px;font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.tl .note{display:block;margin-top:6px;font:italic 400 19px/1.3 var(--serif);color:#c9c9c1}
 .tl span a{border-bottom:1px solid var(--line)}
 .tl span a:hover{color:var(--lime);border-color:var(--lime)}
 .tl em{font-style:normal;font:500 13px/1 var(--mono);color:var(--lime);text-transform:uppercase}
@@ -235,7 +240,7 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .contact .eyebrow{justify-content:center}
 .cta-wrap{display:inline-block;overflow:hidden}
 .cta{display:inline-block;font:400 clamp(64px,14vw,230px)/.85 var(--display);text-transform:uppercase;position:relative}
-.cta span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.cta span{display:block;padding-block:.08em;transition:transform .5s cubic-bezier(.7,0,.2,1)}
 .cta .b{position:absolute;inset:0;color:var(--lime);transform:translateY(100%)}
 .cta-wrap:hover .a{transform:translateY(-100%)}
 .cta-wrap:hover .b{transform:none}
@@ -282,7 +287,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <span class="line"><span>to <span class="hl">release.</span></span></span>
   </h1>
   <div class="hero-foot">
-    <p><b>Md Mahbubur Rahman Tusher</b>, software engineer. I build mobile apps, the backends behind them and the AI inside them, backed by 13 published deep-learning papers. Flutter engineer at Heavy Task and research master's student at Multimedia University, Malaysia.</p>
+    <p><em>Most research ends as a PDF. Mine ends up on a phone.</em> I'm <b>Md Mahbubur Rahman Tusher</b>: I write the paper, shrink the model, build the server and ship the app. Flutter engineer at Heavy Task, research master's at MMU, Malaysia.</p>
     <a class="badge" href="#contact"><i></i>Open to new roles</a>
   </div>
   <nav class="quick" aria-label="What I do">
@@ -299,7 +304,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <!-- What I do: the map for the rest of the page -->
 <section id="about">
   <div class="eyebrow">What I do</div>
-  <p class="intro rv">I build software end to end: <em>the app in your hand, the backend behind it, and the AI inside it.</em></p>
+  <p class="intro rv"><b>Thirteen papers</b> taught me how to make a model work. <b>Three Play Store apps</b> taught me how to make people use one. <em>I do both, and everything in between.</em></p>
   <div class="counts rv">
     <div><b data-count="3">3</b><span>Apps on Google Play</span></div>
     <div><b data-count="13">13</b><span>Publications</span></div>
@@ -311,7 +316,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <section id="toolkit">
   <div class="sec-head">
     <div><div class="eyebrow"><b>01</b> Toolkit</div><h2 class="rv">What I<br>build with</h2></div>
-    <p>One engineer across the whole product: mobile, web, data and AI.</p>
+    <p>Everything between a blank editor and a live store listing.</p>
   </div>
   <div class="skills rv">
     <div><h4>Mobile</h4><ul>
@@ -333,7 +338,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <section id="apps">
   <div class="sec-head">
     <div><div class="eyebrow"><b>02</b> Mobile apps</div><h2 class="rv">Live on Google Play</h2></div>
-    <p>Built and published by me, end to end: design, Flutter code, Firebase back end and Play Store release.</p>
+    <p>Designed, coded, monetised and shipped by one person. Real users, real reviews.</p>
   </div>
 
   <div class="apps">
@@ -342,7 +347,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <img class="icon" src="assets/apps/gg-icon.jpg" alt="" width="52" height="52">
         <div><h3>Grammar Gladiator</h3><span class="cat">Education · IELTS prep</span><span class="dl" data-pkg="com.grammar.gladiator">100+</span></div>
       </div>
-      <p class="desc">IELTS prep as a sport: live 1v1 grammar battles and voice-scored speaking.</p>
+      <p class="desc"><em>Grammar, turned into a fight.</em> Duel another learner live, then let the AI score your spoken English.</p>
       <div class="stack">
         <img src="assets/apps/gg-2.png" alt="Grammar Gladiator reading practice screen" loading="lazy">
         <img src="assets/apps/gg-1.png" alt="Grammar Gladiator skills screen" loading="lazy">
@@ -359,7 +364,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <img class="icon" src="assets/apps/wt-icon.jpg" alt="" width="52" height="52">
         <div><h3>Warranty Tracker</h3><span class="cat">Productivity · Open source</span><span class="dl" data-pkg="com.tusher.warranty_receipt_tracker">50+</span></div>
       </div>
-      <p class="desc">Snap a receipt; every warranty counts down live so nothing expires unnoticed.</p>
+      <p class="desc"><em>Photograph the receipt, then forget it.</em> Every warranty counts down and warns you before it runs out.</p>
       <div class="stack">
         <img src="assets/apps/wt-2.png" alt="Warranty Tracker add receipt screen" loading="lazy">
         <img src="assets/apps/wt-1.png" alt="Warranty Tracker vault screen" loading="lazy">
@@ -376,7 +381,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <img class="icon" src="assets/apps/pv-icon.png" alt="" width="52" height="52">
         <div><h3>ProVocab</h3><span class="cat">Language learning</span><span class="dl" data-pkg="com.tusher.vocab_app">1K+</span></div>
       </div>
-      <p class="desc">English vocabulary in your own language, with streaks and audio flashcards. Fully offline.</p>
+      <p class="desc"><em>English words, taught in your mother tongue.</em> Daily streaks, spoken flashcards, no internet needed.</p>
       <div class="stack">
         <img src="assets/apps/pv-1.png" alt="ProVocab language picker screen" loading="lazy">
         <img src="assets/apps/pv-2.png" alt="ProVocab daily quiz screen" loading="lazy">
@@ -392,7 +397,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <div>
         <span class="k">Developer page</span>
         <h3>All my apps<br>on Google Play</h3>
-        <p>Install them, try them, leave a review. Each one is built and maintained by me.</p>
+        <p>Three apps, one developer. Install one and tell me what to fix next.</p>
       </div>
       <div class="icons">
         <img src="assets/apps/gg-icon.jpg" alt="" width="64" height="64">
@@ -416,13 +421,13 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <span class="ftag">1st author</span>
         <small>Scientific Reports · Nature Portfolio · 2026</small>
         <h3>Bangladeshi Traffic Sign Recognition Using the Lightweight BanTrafficNet Deep Learning Approach</h3>
-        <p>A compact CNN built for real-time sign recognition on resource-limited devices. Impact factor 3.88.</p>
+        <p>A CNN small enough for a budget phone and fast enough for real time. Impact factor 3.88.</p>
       </div>
     </a>
     <a class="bridge rv" href="https://github.com/tusher100/classifications_app" target="_blank" rel="noopener">
       <small>From paper to phone</small>
       <h3>Traffic Sign AI</h3>
-      <p>The research, running in a Flutter app: on-device recognition in real time, no server needed.</p>
+      <p>The paper didn't stop at publication. The same model runs inside a Flutter app: offline, on the device, in real time.</p>
       <div class="flow"><span>Paper</span><i>→</i><span>TF model</span><i>→</i><span>Flutter app</span></div>
     </a>
   </div>
@@ -437,11 +442,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div><div class="eyebrow"><b>04</b> Path</div><h2 class="rv">Experience &amp;<br>education</h2></div>
   </div>
   <div class="tl rv">
-    <div><time>2026 — Now</time><p><b>Master of Engineering Science (Research)</b><br><span>Multimedia University (MMU), Cyberjaya · Faculty of Artificial Intelligence &amp; Engineering · Research: edge AI and mobile systems for climate-resilient agriculture</span></p><em>Current</em></div>
-    <div><time>Feb 2024 — Now</time><p><b>Software Engineer, Flutter</b><br><span>Heavy Task · Remote</span></p><em>Current</em></div>
-    <div><time>2026</time><p><b>Next Level Software Development with AI Engineering</b><br><span>Programming Hero · TypeScript, Next.js, PostgreSQL, Docker, LangChain, RAG</span></p><em>Course</em></div>
-    <div><time>2019 — 2023</time><p><b>B.Sc. Computer Science &amp; Engineering</b><br><span>BAUST, Saidpur · Thesis on lightweight Bangla handwriting recognition</span></p><em>CGPA 3.82</em></div>
-    <div><time>2016 — 2018</time><p><b>Higher Secondary Certificate</b><br><span>Brindaban Govt. College, Habiganj</span></p><em>GPA 4.67</em></div>
+    <div><time>2026 — Now</time><p><b>Master of Engineering Science (Research)</b><br><span>Multimedia University · Faculty of AI &amp; Engineering · Cyberjaya</span><i class="note">Teaching small models to help farmers through a changing climate, on the phones they already own.</i></p><em>Current</em></div>
+    <div><time>Feb 2024 — Now</time><p><b>Software Engineer, Flutter</b><br><span>Heavy Task · Remote</span><i class="note">Shipping production Flutter, every week, for two years and counting.</i></p><em>Current</em></div>
+    <div><time>2026</time><p><b>Next Level Software Development with AI Engineering</b><br><span>Programming Hero · TypeScript · Next.js · PostgreSQL · Docker · LangChain · RAG</span><i class="note">Where the backend and LLM half of the toolkit came from.</i></p><em>Course</em></div>
+    <div><time>2019 — 2023</time><p><b>B.Sc. Computer Science &amp; Engineering</b><br><span>BAUST · Saidpur</span><i class="note">Thesis: reading handwritten Bangla with a model light enough for a phone.</i></p><em>CGPA 3.82</em></div>
+    <div><time>2016 — 2018</time><p><b>Higher Secondary Certificate</b><br><span>Brindaban Govt. College · Habiganj</span></p><em>GPA 4.67</em></div>
     <div><time>Practice</time><p><b>Problem solving</b><br><span><a href="https://www.hackerrank.com/profile/Tusher_75" target="_blank" rel="noopener">HackerRank</a> 3★ · <a href="https://judge.beecrowd.com/en/profile/437723" target="_blank" rel="noopener">Beecrowd</a> 50+ solved · <a href="https://leetcode.com/u/mdmahbuburrahmantusher/" target="_blank" rel="noopener">LeetCode</a></span></p><em>3★</em></div>
   </div>
 </section>

@@ -284,6 +284,10 @@ h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase;mar
 .btn:hover{transform:translateY(-2px);border-color:var(--fg)}
 .btn.main:hover{background:var(--fg);border-color:var(--fg)}
 
+.app .cover{position:absolute;inset:0;z-index:4;border-radius:inherit}
+.app .btns{position:relative;z-index:6}
+.app .dl{pointer-events:none}
+.app:has(.cover):hover{border-color:var(--lime)}
 /* all-apps tile */
 .app.cta-tile{background:var(--lime);color:var(--ink);border-color:var(--lime);justify-content:space-between;display:flex;flex-direction:column}
 .app.cta-tile::before{display:none}
@@ -509,6 +513,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
   <div class="apps">
     <article class="app rv" style="--accent:#4f46e5">
+      <a class="cover" href="https://play.google.com/store/apps/details?id=com.grammar.gladiator" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Open Grammar Gladiator on Google Play"></a>
       <div class="top">
         <img class="icon" src="assets/apps/gg-icon.jpg" alt="" width="52" height="52">
         <div><h3>Grammar Gladiator</h3><span class="cat">Education · IELTS prep</span><span class="dl" data-pkg="com.grammar.gladiator">100+</span></div>
@@ -526,6 +531,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     </article>
 
     <article class="app rv" style="--accent:#2563eb">
+      <a class="cover" href="https://play.google.com/store/apps/details?id=com.tusher.warranty_receipt_tracker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Open Warranty Tracker on Google Play"></a>
       <div class="top">
         <img class="icon" src="assets/apps/wt-icon.jpg" alt="" width="52" height="52">
         <div><h3>Warranty Tracker</h3><span class="cat">Productivity · Open source</span><span class="dl" data-pkg="com.tusher.warranty_receipt_tracker">50+</span></div>
@@ -543,6 +549,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     </article>
 
     <article class="app rv" style="--accent:#16a34a">
+      <a class="cover" href="https://play.google.com/store/apps/details?id=com.tusher.vocab_app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" title="Open ProVocab on Google Play"></a>
       <div class="top">
         <img class="icon" src="assets/apps/pv-icon.png" alt="" width="52" height="52">
         <div><h3>ProVocab</h3><span class="cat">Language learning</span><span class="dl" data-pkg="com.tusher.vocab_app">1K+</span></div>

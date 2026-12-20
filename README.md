@@ -1,14 +1,13 @@
 # Md Mahbubur Rahman Tusher — Portfolio
 
-Personal site: software engineering (Flutter) and deep-learning research.
+Personal site: software engineering across mobile, web and AI, plus deep-learning research.
 
 Plain HTML, CSS and a small amount of JavaScript. No framework, no build step.
 
 ```
-index.html      content
+index.html      the whole site (HTML, CSS, JS in one file)
+assets/         portrait
 assets/apps/    Google Play icons and screenshots
-
-assets/         images
 ```
 
 ## Run locally
